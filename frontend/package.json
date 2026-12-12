@@ -1,0 +1,7 @@
+{
+  "name": "oss-week10-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "engines": { "node": "24.x" }
+}

@@ -1,0 +1,83 @@
+name: Week 10 Cloud Run delivery
+
+on:
+  workflow_call:
+    inputs:
+      image:
+        type: string
+        required: true
+      digest:
+        type: string
+        required: true
+
+jobs:
+  deploy:
+    if: github.repository == 'Kezluno2621/oss-github-flow-practice' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.WEEK10_CLOUD_RUN_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    env:
+      PROJECT: ${{ vars.WEEK10_GCP_PROJECT }}
+      REGION: ${{ vars.WEEK10_GCP_REGION }}
+      GAR_REPOSITORY: ${{ vars.WEEK10_GAR_REPOSITORY }}
+      SERVICE: ${{ vars.WEEK10_CLOUD_RUN_SERVICE }}
+      RUNTIME_ACCOUNT: ${{ vars.WEEK10_RUNTIME_SERVICE_ACCOUNT }}
+      CORS_ORIGINS: ${{ vars.WEEK10_CORS_ORIGINS }}
+      SMOKE_CORS_ORIGIN: ${{ vars.WEEK10_FRONTEND_ORIGIN }}
+      WIF_PROVIDER: ${{ vars.WEEK10_WIF_PROVIDER }}
+      DEPLOY_ACCOUNT: ${{ vars.WEEK10_DEPLOY_SERVICE_ACCOUNT }}
+      SOURCE_IMAGE: ${{ inputs.image }}
+      SOURCE_DIGEST: ${{ inputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check configuration and current main SHA
+        run: |
+          for key in PROJECT REGION GAR_REPOSITORY SERVICE RUNTIME_ACCOUNT CORS_ORIGINS SMOKE_CORS_ORIGIN WIF_PROVIDER DEPLOY_ACCOUNT SOURCE_IMAGE SOURCE_DIGEST; do
+            if [[ -z "${!key}" ]]; then
+              echo "::error::Missing $key configuration"
+              exit 1
+            fi
+          done
+          [[ "$SOURCE_DIGEST" =~ ^sha256:[[:xdigit:]]{64}$ ]]
+          [[ "$SOURCE_IMAGE" == "ghcr.io/${GITHUB_REPOSITORY,,}-api" ]]
+          node -e 'const origins=process.env.CORS_ORIGINS.split(",").map(s=>s.trim()); if (!origins.includes(process.env.SMOKE_CORS_ORIGIN) || !origins.every(s=>new URL(s).protocol==="https:" && new URL(s).origin===s)) process.exit(1)'
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+      - uses: google-github-actions/auth@v3
+        with:
+          project_id: ${{ env.PROJECT }}
+          workload_identity_provider: ${{ env.WIF_PROVIDER }}
+          service_account: ${{ env.DEPLOY_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@v3
+      - name: Mirror the verified digest to Artifact Registry
+        id: mirror
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          host="$REGION-docker.pkg.dev"
+          target="$host/$PROJECT/$GAR_REPOSITORY/calculator-api"
+          ref="$target:sha-$GITHUB_SHA"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          gcloud auth configure-docker "$host" --quiet
+          if probe=$(docker buildx imagetools inspect "$ref" 2>&1); then
+            echo "Reusing existing Artifact Registry tag"
+          elif [[ "$probe" == *"not found"* || "$probe" == *"manifest unknown"* ]]; then
+            docker pull "$SOURCE_IMAGE@$SOURCE_DIGEST"
+            docker tag "$SOURCE_IMAGE@$SOURCE_DIGEST" "$ref"
+            docker push "$ref"
+          else
+            printf '%s\n' "$probe" >&2
+            exit 1
+          fi
+          docker pull "$ref"
+          revision=$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref")
+          test "$revision" = "$GITHUB_SHA"
+          digest_ref=$(docker inspect --format '{{index .RepoDigests 0}}' "$ref")
+          test "${digest_ref##*@}" = "$SOURCE_DIGEST"
+          printf 'ref=%s\n' "$digest_ref" >> "$GITHUB_OUTPUT"
+      - name: Deploy candidate, verify and promote
+        env:
+          IMAGE: ${{ steps.mirror.outputs.ref }}
+        run: bash server/deploy-cloud-run.sh

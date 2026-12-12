@@ -1,0 +1,68 @@
+name: Week 10 CI and deployment
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: week10-${{ github.event.pull_request.number || 'main-deployment' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: Week 10 Python, npm, API and frontend
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m unittest discover -v
+      - run: npm ci --no-audit
+      - run: npm test
+      - run: node --test server/api.test.js
+      - run: npm --prefix frontend run build
+      - name: Check the shared browser module
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import calculator from "./frontend/dist/calculator.mjs"; assert.equal(calculator.multiply(6, 7), 42)'
+
+  preview-image:
+    name: Week 10 PR container
+    if: github.event_name == 'pull_request' || github.ref != 'refs/heads/main'
+    needs: test
+    uses: ./.github/workflows/week10-docker.yml
+
+  publish-image:
+    name: Week 10 GHCR
+    if: github.repository == 'Kezluno2621/oss-github-flow-practice' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/week10-docker.yml
+    with:
+      publish: true
+
+  cloud-run:
+    name: Week 10 Cloud Run
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.WEEK10_CLOUD_RUN_ENABLED == 'true'
+    needs: publish-image
+    permissions:
+      contents: read
+      packages: read
+      id-token: write
+    uses: ./.github/workflows/week10-cloud-run.yml
+    with:
+      image: ${{ needs.publish-image.outputs.image }}
+      digest: ${{ needs.publish-image.outputs.digest }}

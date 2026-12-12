@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>계산기 · OSS 실습</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="context">OSS GitHub Flow Practice</p>
+      <h1>계산기</h1>
+    </header>
+    <form id="calculator" novalidate>
+      <div class="operands">
+        <label for="operand-a">첫 번째 숫자
+          <input id="operand-a" name="a" type="number" step="any" inputmode="decimal" required placeholder="예: 8">
+        </label>
+        <label for="operand-b">두 번째 숫자
+          <input id="operand-b" name="b" type="number" step="any" inputmode="decimal" required placeholder="예: 2">
+        </label>
+      </div>
+      <fieldset>
+        <legend>연산</legend>
+        <div class="operators">
+          <label><input type="radio" name="operation" value="add" checked><span><b aria-hidden="true">+</b>덧셈</span></label>
+          <label><input type="radio" name="operation" value="subtract"><span><b aria-hidden="true">−</b>뺄셈</span></label>
+          <label><input type="radio" name="operation" value="multiply"><span><b aria-hidden="true">×</b>곱셈</span></label>
+          <label><input type="radio" name="operation" value="divide"><span><b aria-hidden="true">÷</b>나눗셈</span></label>
+        </div>
+      </fieldset>
+      <button type="submit">계산하기 <span aria-hidden="true">→</span></button>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+    <section class="result" aria-label="계산 결과">
+      <span>결과</span>
+      <output id="result" for="operand-a operand-b" aria-live="polite">—</output>
+      <p id="mode"></p>
+    </section>
+  </main>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
