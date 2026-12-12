@@ -12,6 +12,7 @@ const assets = new Map([
   ['/','index.html'], ['/index.html','index.html'], ['/styles.css','styles.css'], ['/app.mjs','app.mjs'],
   ['/config.mjs','config.mjs'], ['/calculator.mjs','calculator.mjs'],
   ['/week11-ui.mjs','week11-ui.mjs'], ['/week11.mjs','week11.mjs'],
+  ['/week12-number.mjs','week12-number.mjs'], ['/week12-history.mjs','week12-history.mjs'],
 ]);
 const types = { html: 'text/html', css: 'text/css', mjs: 'text/javascript' };
 
