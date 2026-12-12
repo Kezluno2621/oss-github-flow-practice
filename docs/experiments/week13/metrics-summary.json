@@ -675,45 +675,215 @@
   ],
   "actual": {
     "source": "actual",
-    "uniqueEvents": 0,
+    "uniqueEvents": 13,
     "duplicateEvents": 0,
     "variants": {
       "A": {
-        "exposed": 0,
-        "started": 0,
-        "completed": 0,
-        "failed": 0,
+        "exposed": 1,
+        "started": 2,
+        "completed": 1,
+        "failed": 1,
         "incomplete": 0,
         "ambiguous": 0,
         "orphaned": 0,
-        "completionRate": null,
-        "errorRate": null,
-        "medianCompletedMs": null,
-        "completedUsers": 0,
+        "completionRate": 0.5,
+        "errorRate": 0.5,
+        "medianCompletedMs": 258,
+        "completedUsers": 1,
         "copyUsers": 0,
-        "copyRate": null,
-        "ratingCount": 0,
-        "meanSatisfaction": null
+        "copyRate": 0,
+        "ratingCount": 1,
+        "meanSatisfaction": 4
       },
       "B": {
-        "exposed": 0,
-        "started": 0,
-        "completed": 0,
-        "failed": 0,
+        "exposed": 1,
+        "started": 2,
+        "completed": 1,
+        "failed": 1,
         "incomplete": 0,
         "ambiguous": 0,
         "orphaned": 0,
-        "completionRate": null,
-        "errorRate": null,
-        "medianCompletedMs": null,
-        "completedUsers": 0,
-        "copyUsers": 0,
-        "copyRate": null,
-        "ratingCount": 0,
-        "meanSatisfaction": null
+        "completionRate": 0.5,
+        "errorRate": 0.5,
+        "medianCompletedMs": 228,
+        "completedUsers": 1,
+        "copyUsers": 1,
+        "copyRate": 1,
+        "ratingCount": 1,
+        "meanSatisfaction": 4
       }
     }
   },
-  "actualDays": 0,
+  "actualDays": 1,
+  "byPriorUi": {
+    "A": {
+      "actual": {
+        "source": "actual",
+        "uniqueEvents": 13,
+        "duplicateEvents": 0,
+        "variants": {
+          "A": {
+            "exposed": 1,
+            "started": 2,
+            "completed": 1,
+            "failed": 1,
+            "incomplete": 0,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": 0.5,
+            "errorRate": 0.5,
+            "medianCompletedMs": 258,
+            "completedUsers": 1,
+            "copyUsers": 0,
+            "copyRate": 0,
+            "ratingCount": 1,
+            "meanSatisfaction": 4
+          },
+          "B": {
+            "exposed": 1,
+            "started": 2,
+            "completed": 1,
+            "failed": 1,
+            "incomplete": 0,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": 0.5,
+            "errorRate": 0.5,
+            "medianCompletedMs": 228,
+            "completedUsers": 1,
+            "copyUsers": 1,
+            "copyRate": 1,
+            "ratingCount": 1,
+            "meanSatisfaction": 4
+          }
+        }
+      },
+      "synthetic": {
+        "source": "synthetic",
+        "uniqueEvents": 138,
+        "duplicateEvents": 0,
+        "variants": {
+          "A": {
+            "exposed": 3,
+            "started": 20,
+            "completed": 18,
+            "failed": 2,
+            "incomplete": 0,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": 0.9,
+            "errorRate": 0.1,
+            "medianCompletedMs": 1405.5,
+            "completedUsers": 3,
+            "copyUsers": 0,
+            "copyRate": 0,
+            "ratingCount": 8,
+            "meanSatisfaction": 4
+          },
+          "B": {
+            "exposed": 3,
+            "started": 31,
+            "completed": 22,
+            "failed": 8,
+            "incomplete": 1,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": 0.7096774193548387,
+            "errorRate": 0.25806451612903225,
+            "medianCompletedMs": 1783,
+            "completedUsers": 3,
+            "copyUsers": 3,
+            "copyRate": 1,
+            "ratingCount": 7,
+            "meanSatisfaction": 3.5714285714285716
+          }
+        }
+      }
+    },
+    "B": {
+      "actual": {
+        "source": "actual",
+        "uniqueEvents": 0,
+        "duplicateEvents": 0,
+        "variants": {
+          "A": {
+            "exposed": 0,
+            "started": 0,
+            "completed": 0,
+            "failed": 0,
+            "incomplete": 0,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": null,
+            "errorRate": null,
+            "medianCompletedMs": null,
+            "completedUsers": 0,
+            "copyUsers": 0,
+            "copyRate": null,
+            "ratingCount": 0,
+            "meanSatisfaction": null
+          },
+          "B": {
+            "exposed": 0,
+            "started": 0,
+            "completed": 0,
+            "failed": 0,
+            "incomplete": 0,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": null,
+            "errorRate": null,
+            "medianCompletedMs": null,
+            "completedUsers": 0,
+            "copyUsers": 0,
+            "copyRate": null,
+            "ratingCount": 0,
+            "meanSatisfaction": null
+          }
+        }
+      },
+      "synthetic": {
+        "source": "synthetic",
+        "uniqueEvents": 79,
+        "duplicateEvents": 0,
+        "variants": {
+          "A": {
+            "exposed": 3,
+            "started": 22,
+            "completed": 17,
+            "failed": 4,
+            "incomplete": 1,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": 0.7727272727272727,
+            "errorRate": 0.18181818181818182,
+            "medianCompletedMs": 1495,
+            "completedUsers": 2,
+            "copyUsers": 0,
+            "copyRate": 0,
+            "ratingCount": 12,
+            "meanSatisfaction": 4.083333333333333
+          },
+          "B": {
+            "exposed": 1,
+            "started": 8,
+            "completed": 6,
+            "failed": 0,
+            "incomplete": 2,
+            "ambiguous": 0,
+            "orphaned": 0,
+            "completionRate": 0.75,
+            "errorRate": 0,
+            "medianCompletedMs": 1691,
+            "completedUsers": 1,
+            "copyUsers": 1,
+            "copyRate": 1,
+            "ratingCount": 2,
+            "meanSatisfaction": 4.5
+          }
+        }
+      }
+    }
+  },
   "actualCoverage": "controlled snapshots only"
 }

@@ -12,7 +12,11 @@ export function report(personas, actualRows) {
     aggregate(synthetic.filter(row=>row.simulation_day>7),'synthetic')];
   const actual=aggregate(actualRows,'actual');
   const actualDays=new Set(actualRows.map(row=>row.timestamp.slice(0,10))).size;
-  return {synthetic,summary:{seed:SEED,synthetic:total,weekly,daily,actual,actualDays,actualCoverage:'controlled snapshots only'}};
+  const byPriorUi=Object.fromEntries(['A','B'].map(ui=>[ui,{
+    actual:aggregate(actualRows.filter(row=>row.ui_variant===ui),'actual'),
+    synthetic:aggregate(synthetic.filter(row=>row.ui_variant===ui),'synthetic'),
+  }]));
+  return {synthetic,summary:{seed:SEED,synthetic:total,weekly,daily,actual,actualDays,byPriorUi,actualCoverage:'controlled snapshots only'}};
 }
 
 function tabulate(label,data){
@@ -35,6 +39,10 @@ export function markdown(summary){
     tabulate('Actual controlled',summary.actual),
     tabulate('Synthetic total',summary.synthetic),
     ...summary.weekly.map((week,index)=>tabulate('Synthetic week '+(index+1),week)),
+    ...Object.entries(summary.byPriorUi).flatMap(([ui,group])=>[
+      tabulate('Actual / Week 11 '+ui,group.actual),
+      tabulate('Synthetic / Week 11 '+ui,group.synthetic),
+    ]),
     '',
     'Daily synthetic metrics are available in daily-metrics.csv. No personal information or calculator inputs are included.',
   ].join('\n')+'\n';
