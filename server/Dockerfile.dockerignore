@@ -1,0 +1,9 @@
+**
+!package.json
+!js/
+!js/calculator.js
+!js/calculator.test.js
+!server/
+!server/index.js
+!server/calculate.js
+!server/api.test.js
