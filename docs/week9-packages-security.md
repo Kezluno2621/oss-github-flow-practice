@@ -55,7 +55,10 @@ npm audit는 push, main 대상 PR, 매주 월요일 오전 9시(한국 시간), 
 
 - [week9-required-ci](https://github.com/Kezluno2621/oss-github-flow-practice/rules/29361759)는 `main`의 PR과 GitHub Actions 검사 6개를 요구한다. 최신 `main` 반영도 필수다.
 - 기존 [main-branch-protection](https://github.com/Kezluno2621/oss-github-flow-practice/rules/27008075)의 삭제 및 강제 푸시 제한이 함께 적용된다.
-- GitHub API에서 Allow auto-merge와 squash 병합 허용을 확인했다. 검증 시점에는 Dependabot PR이 없어 실제 자동 병합 사례는 미확인이다.
+- GitHub API에서 Allow auto-merge와 squash 병합 허용을 확인했다.
+- 공개 저장소의 GitHub Actions 이벤트 정책에 의해 처음에는 `pull_request_target` 실행이 차단되었다. [week9-dependabot-event 정책](https://github.com/Kezluno2621/oss-github-flow-practice/settings/actions/rules/30451)으로 `week9-dependabot-merge.yml`에 한해 Dependabot 봇의 해당 이벤트를 허용했다. 워크플로우는 PR의 코드를 체크아웃하거나 실행하지 않는다.
+- [npm 초기 업데이트 검색](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973406248)과 [GitHub Actions 초기 업데이트 검색](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973406285)이 성공했다. GitHub Actions 메이저 업데이트 PR #8–#13은 자동 병합 요청 없이 열린 상태를 확인했다. 실제 minor/patch 자동 병합 사례는 아직 없다.
+- 기본 브랜치에서 [수동 보안 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973402279)를 실행해 통과와 [JSON Artifact](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973402279/artifacts/16616491827) 생성을 확인했다.
 
 ## 제출 링크
 
