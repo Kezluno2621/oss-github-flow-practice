@@ -27,8 +27,39 @@ npm과 GitHub Actions 의존성을 매주 월요일 오전 9시(한국 시간)�
 
 npm audit는 push, main 대상 PR, 매주 월요일 오전 9시(한국 시간), 수동 실행을 지원한다. High 또는 Critical 취약점에서 실패하고, 전체 JSON은 로그 및 `npm-audit-report` Artifact에 기록한다. 정기 실행과 Dependabot은 기본 브랜치에 설정이 반영된 뒤 동작한다.
 
+## 2026-12-12 검증 결과 (한국 시간)
+
+### npm 및 GHCR 배포
+
+| 버전 | npm 게시 및 버전 조회 | GHCR 빌드·푸시·재다운로드 | 로컬 Docker pull 및 실행 |
+|---|---|---|---|
+| 1.0.0 | 성공 | 성공 | 성공 |
+| 1.0.1 | 성공 | 성공 | 성공 |
+| `latest` | 해당 없음 | 1.0.1과 동일한 이미지 확인 | 성공 |
+
+- [v1.0.0 Actions 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48972996485)
+- [v1.0.1 Actions 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973112663)
+- 1.0.0 이미지 다이제스트는 `sha256:2a55d68be1c7f44d1be773cd0d090377cffb0826487bdf49706cbc66c25fb9fa`
+- 1.0.1 및 `latest` 이미지 다이제스트는 `sha256:b634e59fe37e7e07b9649bcf40719768f861b37c46aedb062d76df64de49239d`
+- 이 PC에서 세 태그에 대해 `docker pull`과 `docker run --rm`을 수행했다. 출력은 모두 `{"add":10,"subtract":6,"divide":4}`였다.
+
+### 테스트 및 보안 검사
+
+- 로컬 Python 3.14.5에서 `python -m unittest discover -v` 테스트 9개 통과
+- 로컬 Node.js 24.14.0에서 `npm ci --no-audit`와 `npm test` 실행, 1.0.0과 1.0.1에서 각각 테스트 4개 통과
+- 로컬 및 GitHub Actions의 `npm audit --audit-level=high --json`에서 전체 취약점 0건
+- [PR Python CI 매트릭스](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973117634) 및 [PR 최적화 CI 매트릭스](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973117642) 통과
+- [1.0.1 npm 검사 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973112678) 및 [npm audit JSON Artifact](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48973112678/artifacts/16616002619)
+
+### 브랜치 보호
+
+- [week9-required-ci](https://github.com/Kezluno2621/oss-github-flow-practice/rules/29361759)는 `main`의 PR과 GitHub Actions 검사 6개를 요구한다. 최신 `main` 반영도 필수다.
+- 기존 [main-branch-protection](https://github.com/Kezluno2621/oss-github-flow-practice/rules/27008075)의 삭제 및 강제 푸시 제한이 함께 적용된다.
+- GitHub API에서 Allow auto-merge와 squash 병합 허용을 확인했다. 검증 시점에는 Dependabot PR이 없어 실제 자동 병합 사례는 미확인이다.
+
 ## 제출 링크
 
+- [제출 PR #7](https://github.com/Kezluno2621/oss-github-flow-practice/pull/7)
 - [9주차 브랜치](https://github.com/Kezluno2621/oss-github-flow-practice/tree/week9-packages-security)
 - [패키지 배포 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/workflows/week9-publish.yml)
 - [npm 보안 검사 및 Artifact](https://github.com/Kezluno2621/oss-github-flow-practice/actions/workflows/week9-audit.yml)
