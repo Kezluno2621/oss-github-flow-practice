@@ -3,7 +3,7 @@ import { evaluate, userId } from './week11-flags.mjs';
 import { calculate, readJson } from './vercel-api.mjs';
 import shared from './calculate.js';
 
-const { ApiError } = shared;
+const { ApiError, finiteResult } = shared;
 
 export async function calculateForUser(request, env, advancedDefault) {
   const input = await readJson(request);
@@ -20,9 +20,5 @@ export async function calculateForUser(request, env, advancedDefault) {
   if (operation === 'remainder' && b === 0) {
     throw new ApiError(422, 'DIVIDE_BY_ZERO', 'Cannot take a remainder with a zero divisor.');
   }
-  const result = OPERATIONS.get(operation)(a, b);
-  if (!Number.isFinite(result)) {
-    throw new ApiError(422, 'RESULT_OUT_OF_RANGE', 'The result is outside the supported range.');
-  }
-  return { operation, result };
+  return finiteResult(operation, OPERATIONS.get(operation)(a, b));
 }
