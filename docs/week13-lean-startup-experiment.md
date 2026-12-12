@@ -47,8 +47,12 @@ A는 노출 6명·시작 42건, B는 4명·39건이다. 평점 평균은 A 4.05(
 | 역할, 관찰, MVP | [#23](https://github.com/Kezluno2621/oss-github-flow-practice/issues/23), [#24](https://github.com/Kezluno2621/oss-github-flow-practice/issues/24), [#25](https://github.com/Kezluno2621/oss-github-flow-practice/issues/25) |
 | Measuring, 리포트, 결정 | [#26](https://github.com/Kezluno2621/oss-github-flow-practice/issues/26), [#27](https://github.com/Kezluno2621/oss-github-flow-practice/issues/27), [#28](https://github.com/Kezluno2621/oss-github-flow-practice/issues/28) |
 
-Projects는 현재 GitHub CLI 토큰에 `read:project` 권한이 없어 구성하지 못했다. 이슈 #26에서 측정 상태를 추적한다. 주간 워크플로는 월요일 09:23 KST 실행과 수동 실행을 지원하고, JSON·Markdown·CSV Artifact 및 #26 댓글을 게시한다. 첫 수동 실행은 운영 캡처를 커밋하기 전에 리포트 경로를 검증했다. 예약 실행은 아직 관측하지 않았다.
+최초 구현 당시 Projects는 GitHub CLI 토큰에 `read:project` 권한이 없어 구성하지 못했다. 이슈 #26에서 측정 상태를 추적한다. 주간 워크플로는 월요일 09:23 KST 실행과 수동 실행을 지원하고, JSON·Markdown·CSV Artifact 및 #26 댓글을 게시한다. 첫 수동 실행은 운영 캡처를 커밋하기 전에 리포트 경로를 검증했다. 예약 실행은 아직 관측하지 않았다.
 
 [구현 PR #29](https://github.com/Kezluno2621/oss-github-flow-practice/pull/29) · [Production 출시 커밋](https://github.com/Kezluno2621/oss-github-flow-practice/commit/e19658e2d87bc8ab717cb269ba95c5625c462ef4) · [PR Actions](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48995860201) · [수동 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48996175332) · [첫 Artifact](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48996175332/artifacts/16625444571) · [GitHub Actions 공식 문서](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions#onschedule)
 
 로컬 Python 9개, npm 5개, 기본 HTTP·Vercel·11주차 계약 18개, Jest 23개, Chromium E2E 5개가 통과했다. Production E2E 두 군과 11주차 Canary 및 롤백 검사도 통과했다. Jest 커버리지는 문장·줄 98.54%, 분기 96.56%, 함수 100%였다.
+
+## 최종 보완
+
+[실제 운영 안내](experiments/week13/live-operation.md)에서 GitHub Projects 보드, Supabase 저장 방식, 동의와 삭제, 일일·주간 리포팅, 종료 조건 및 접근성 검증을 확인할 수 있다.

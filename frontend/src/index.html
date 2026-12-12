@@ -74,11 +74,20 @@
         <option value="percentage">백분율</option><option value="sqrt">제곱근</option>
         <option value="round">반올림</option>
       </select>
+      <button id="history-stats-control" type="button" hidden>기록 통계 확인</button>
       <p id="history-stats" aria-live="polite"></p>
       <ol></ol>
       <button id="clear-history" type="button">기록 지우기</button>
     </section>
     <section id="lean-experiment" class="history" aria-label="13주차 결과 사용 실험" hidden>
+      <h2>13주차 계산기 실험</h2>
+      <p>참여하면 익명 ID, 계산 성공·실패, 소요 시간과 기능 사용을 최대 60일 보관해 집계합니다. 계산 숫자와 결과값은 전송하지 않으며 참여하지 않아도 계산기를 사용할 수 있습니다.</p>
+      <div id="lean-consent">
+        <button id="lean-join" type="button">실험 참여에 동의</button>
+        <button id="lean-decline" type="button">참여하지 않기</button>
+        <button id="lean-delete" type="button" hidden>내 실험 데이터 삭제</button>
+      </div>
+      <p id="lean-consent-status" aria-live="polite"></p>
       <p>13주차 실험 · Variant <strong id="lean-variant"></strong></p>
       <button id="lean-copy" type="button" hidden>결과 복사</button>
       <form id="lean-rating" hidden>
@@ -89,7 +98,7 @@
         </select>
         <button type="submit">평가 보내기</button>
       </form>
-      <p id="lean-status" aria-live="polite"></p>
+      <p id="lean-status" aria-live="polite" aria-atomic="true"></p>
     </section>
   </main>
   <script type="module" src="./app.mjs"></script>

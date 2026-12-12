@@ -9,6 +9,9 @@ function validate(row, source) {
       !/^(calculator|S(0[1-9]|10))$/.test(scenario_id) || !leanPayload(row)) {
     throw new Error('Invalid event or inconsistent assignment.');
   }
+  if (['actual_participant','controlled_probe'].includes(source) && !anonymousId(row.session_id)) {
+    throw new Error('Invalid session ID.');
+  }
   if (source === 'synthetic' ? !Number.isInteger(row.simulation_day) || row.simulation_day < 1 || row.simulation_day > 14
       : typeof row.timestamp !== 'string' || !Number.isFinite(Date.parse(row.timestamp))) {
     throw new Error('Invalid event time.');
@@ -24,7 +27,7 @@ function median(times) {
 const ratio=(a,b)=>b?a/b:null;
 
 export function aggregate(rows, source) {
-  if (!['actual','synthetic'].includes(source)) throw new Error('Unknown data source.');
+  if (!['actual','synthetic','actual_participant','controlled_probe'].includes(source)) throw new Error('Unknown data source.');
   const events = new Map();
   for (const row of rows) {
     validate(row,source);
@@ -35,7 +38,7 @@ export function aggregate(rows, source) {
   const group = [...events.values()];
   const result = {};
   for(const variant of ['A','B']){
-    const exposure=new Set(), tasks=new Map();
+    const exposure=new Set(), history=new Set(), tasks=new Map();
     for(const row of group.filter(e=>e.variant===variant)){
       if(row.event_type==='experiment_exposure'){
         exposure.add(row.anonymous_user_id);
@@ -44,6 +47,7 @@ export function aggregate(rows, source) {
       const key=row.anonymous_user_id+':'+row.task_id;
       const task=tasks.get(key)??new Map();
       if(!task.has(row.event_type))task.set(row.event_type,row);
+      if(row.event_type.startsWith('history_'))history.add(row.anonymous_user_id);
       tasks.set(key,task);
     }
     const started=[...tasks.values()].filter(t=>t.has('task_started'));
@@ -51,7 +55,8 @@ export function aggregate(rows, source) {
     const failed=started.filter(t=>t.has('task_failed')&&!t.has('task_completed'));
     const ambiguous=started.filter(t=>t.has('task_failed')&&t.has('task_completed')).length;
     const users=new Set(completed.map(t=>t.get('task_completed').anonymous_user_id));
-    const copyUsers=new Set(completed.filter(t=>t.has('feature_used')).map(t=>t.get('feature_used').anonymous_user_id));
+    const copyUsers=new Set(completed.filter(t=>t.has('feature_used')||t.has('result_copied')).map(t=>t.get('task_completed').anonymous_user_id));
+    const historyUsers=[...users].filter(id=>history.has(id)).length;
     const ratings=completed.filter(t=>t.has('feedback_submitted')).map(t=>t.get('feedback_submitted').rating);
     result[variant]={
       exposed:exposure.size,started:started.length,completed:completed.length,failed:failed.length,
@@ -61,6 +66,7 @@ export function aggregate(rows, source) {
       medianCompletedMs:median(completed.map(t=>t.get('task_completed').duration_ms)),
       completedUsers:users.size,copyUsers:copyUsers.size,copyRate:ratio(copyUsers.size,users.size),
       ratingCount:ratings.length,meanSatisfaction:ratio(ratings.reduce((a,b)=>a+b,0),ratings.length),
+      ...(['actual_participant','controlled_probe'].includes(source)?{historyUsers,historyRate:ratio(historyUsers,users.size)}:{}),
     };
   }
   return {source,uniqueEvents:group.length,duplicateEvents:rows.length-group.length,variants:result};
