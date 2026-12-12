@@ -15,7 +15,7 @@ if (configured) {
 }
 
 await mkdir(output, { recursive: true });
-for (const asset of ['index.html', 'styles.css', 'app.mjs', 'week11-ui.mjs']) {
+for (const asset of ['index.html', 'styles.css', 'app.mjs', 'week11-ui.mjs', 'week13-ui.mjs']) {
   await copyFile(new URL('src/' + asset, root), new URL(asset, output));
 }
 
@@ -25,6 +25,6 @@ await writeFile(new URL('calculator.mjs', output), 'const module = { exports: {}
   + sharedSource + '\nexport default module.exports;\n');
 await writeFile(new URL('config.mjs', output), 'export const apiBase = ' + JSON.stringify(apiBase) + ';\n');
 
-for (const file of ['week11.mjs', 'week12-number.mjs', 'week12-history.mjs']) {
+for (const file of ['week11.mjs', 'week13.mjs', 'week12-number.mjs', 'week12-history.mjs']) {
   await copyFile(new URL('../shared/' + file, root), new URL(file, output));
 }

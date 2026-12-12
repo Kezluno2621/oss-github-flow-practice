@@ -1,0 +1,719 @@
+{
+  "seed": 130044,
+  "synthetic": {
+    "source": "synthetic",
+    "uniqueEvents": 217,
+    "duplicateEvents": 0,
+    "variants": {
+      "A": {
+        "exposed": 6,
+        "started": 42,
+        "completed": 35,
+        "failed": 6,
+        "incomplete": 1,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": 0.8333333333333334,
+        "errorRate": 0.14285714285714285,
+        "medianCompletedMs": 1451,
+        "completedUsers": 5,
+        "copyUsers": 0,
+        "copyRate": 0,
+        "ratingCount": 20,
+        "meanSatisfaction": 4.05
+      },
+      "B": {
+        "exposed": 4,
+        "started": 39,
+        "completed": 28,
+        "failed": 8,
+        "incomplete": 3,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": 0.717948717948718,
+        "errorRate": 0.20512820512820512,
+        "medianCompletedMs": 1783,
+        "completedUsers": 4,
+        "copyUsers": 4,
+        "copyRate": 1,
+        "ratingCount": 9,
+        "meanSatisfaction": 3.7777777777777777
+      }
+    }
+  },
+  "weekly": [
+    {
+      "source": "synthetic",
+      "uniqueEvents": 111,
+      "duplicateEvents": 0,
+      "variants": {
+        "A": {
+          "exposed": 6,
+          "started": 23,
+          "completed": 21,
+          "failed": 2,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.9130434782608695,
+          "errorRate": 0.08695652173913043,
+          "medianCompletedMs": 1427,
+          "completedUsers": 5,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 12,
+          "meanSatisfaction": 4.166666666666667
+        },
+        "B": {
+          "exposed": 4,
+          "started": 17,
+          "completed": 12,
+          "failed": 4,
+          "incomplete": 1,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.7058823529411765,
+          "errorRate": 0.23529411764705882,
+          "medianCompletedMs": 1646.5,
+          "completedUsers": 4,
+          "copyUsers": 4,
+          "copyRate": 1,
+          "ratingCount": 3,
+          "meanSatisfaction": 4.666666666666667
+        }
+      }
+    },
+    {
+      "source": "synthetic",
+      "uniqueEvents": 106,
+      "duplicateEvents": 0,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 19,
+          "completed": 14,
+          "failed": 4,
+          "incomplete": 1,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.7368421052631579,
+          "errorRate": 0.21052631578947367,
+          "medianCompletedMs": 1490.5,
+          "completedUsers": 5,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 8,
+          "meanSatisfaction": 3.875
+        },
+        "B": {
+          "exposed": 0,
+          "started": 22,
+          "completed": 16,
+          "failed": 4,
+          "incomplete": 2,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.7272727272727273,
+          "errorRate": 0.18181818181818182,
+          "medianCompletedMs": 1851,
+          "completedUsers": 4,
+          "copyUsers": 4,
+          "copyRate": 1,
+          "ratingCount": 6,
+          "meanSatisfaction": 3.3333333333333335
+        }
+      }
+    }
+  ],
+  "daily": [
+    {
+      "day": 1,
+      "variants": {
+        "A": {
+          "exposed": 1,
+          "started": 1,
+          "completed": 1,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1198,
+          "completedUsers": 1,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 4
+        },
+        "B": {
+          "exposed": 3,
+          "started": 3,
+          "completed": 3,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1335,
+          "completedUsers": 3,
+          "copyUsers": 2,
+          "copyRate": 0.6666666666666666,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        }
+      }
+    },
+    {
+      "day": 2,
+      "variants": {
+        "A": {
+          "exposed": 2,
+          "started": 3,
+          "completed": 3,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1200,
+          "completedUsers": 3,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 4
+        },
+        "B": {
+          "exposed": 1,
+          "started": 2,
+          "completed": 2,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 2186,
+          "completedUsers": 2,
+          "copyUsers": 2,
+          "copyRate": 1,
+          "ratingCount": 1,
+          "meanSatisfaction": 4
+        }
+      }
+    },
+    {
+      "day": 3,
+      "variants": {
+        "A": {
+          "exposed": 2,
+          "started": 5,
+          "completed": 4,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.8,
+          "errorRate": 0.2,
+          "medianCompletedMs": 1372,
+          "completedUsers": 4,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 2,
+          "meanSatisfaction": 3.5
+        },
+        "B": {
+          "exposed": 0,
+          "started": 2,
+          "completed": 1,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.5,
+          "errorRate": 0.5,
+          "medianCompletedMs": 2269,
+          "completedUsers": 1,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 5
+        }
+      }
+    },
+    {
+      "day": 4,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 3,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1681,
+          "completedUsers": 3,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 2,
+          "meanSatisfaction": 5
+        },
+        "B": {
+          "exposed": 0,
+          "started": 2,
+          "completed": 0,
+          "failed": 2,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0,
+          "errorRate": 1,
+          "medianCompletedMs": null,
+          "completedUsers": 0,
+          "copyUsers": 0,
+          "copyRate": null,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        }
+      }
+    },
+    {
+      "day": 5,
+      "variants": {
+        "A": {
+          "exposed": 1,
+          "started": 3,
+          "completed": 2,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.6666666666666666,
+          "errorRate": 0.3333333333333333,
+          "medianCompletedMs": 1462.5,
+          "completedUsers": 2,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 3
+        },
+        "B": {
+          "exposed": 0,
+          "started": 4,
+          "completed": 2,
+          "failed": 1,
+          "incomplete": 1,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.5,
+          "errorRate": 0.25,
+          "medianCompletedMs": 1608.5,
+          "completedUsers": 2,
+          "copyUsers": 1,
+          "copyRate": 0.5,
+          "ratingCount": 1,
+          "meanSatisfaction": 5
+        }
+      }
+    },
+    {
+      "day": 6,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 3,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1495,
+          "completedUsers": 3,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 2,
+          "meanSatisfaction": 4
+        },
+        "B": {
+          "exposed": 0,
+          "started": 1,
+          "completed": 1,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 2689,
+          "completedUsers": 1,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        }
+      }
+    },
+    {
+      "day": 7,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 5,
+          "completed": 5,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1549,
+          "completedUsers": 5,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 3,
+          "meanSatisfaction": 4.666666666666667
+        },
+        "B": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 3,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1569,
+          "completedUsers": 3,
+          "copyUsers": 2,
+          "copyRate": 0.6666666666666666,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        }
+      }
+    },
+    {
+      "day": 8,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 2,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.6666666666666666,
+          "errorRate": 0.3333333333333333,
+          "medianCompletedMs": 1183,
+          "completedUsers": 2,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 3
+        },
+        "B": {
+          "exposed": 0,
+          "started": 2,
+          "completed": 1,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.5,
+          "errorRate": 0.5,
+          "medianCompletedMs": 3023,
+          "completedUsers": 1,
+          "copyUsers": 1,
+          "copyRate": 1,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        }
+      }
+    },
+    {
+      "day": 9,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 2,
+          "completed": 2,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1413.5,
+          "completedUsers": 2,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 2,
+          "meanSatisfaction": 3
+        },
+        "B": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 3,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1842,
+          "completedUsers": 3,
+          "copyUsers": 3,
+          "copyRate": 1,
+          "ratingCount": 1,
+          "meanSatisfaction": 3
+        }
+      }
+    },
+    {
+      "day": 10,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 4,
+          "completed": 2,
+          "failed": 1,
+          "incomplete": 1,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.5,
+          "errorRate": 0.25,
+          "medianCompletedMs": 1741,
+          "completedUsers": 2,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 2,
+          "meanSatisfaction": 4
+        },
+        "B": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 2,
+          "failed": 0,
+          "incomplete": 1,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.6666666666666666,
+          "errorRate": 0,
+          "medianCompletedMs": 2464.5,
+          "completedUsers": 2,
+          "copyUsers": 1,
+          "copyRate": 0.5,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        }
+      }
+    },
+    {
+      "day": 11,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 2,
+          "completed": 2,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1259,
+          "completedUsers": 2,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 4
+        },
+        "B": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 2,
+          "failed": 0,
+          "incomplete": 1,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.6666666666666666,
+          "errorRate": 0,
+          "medianCompletedMs": 1659.5,
+          "completedUsers": 2,
+          "copyUsers": 2,
+          "copyRate": 1,
+          "ratingCount": 1,
+          "meanSatisfaction": 4
+        }
+      }
+    },
+    {
+      "day": 12,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 4,
+          "completed": 3,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.75,
+          "errorRate": 0.25,
+          "medianCompletedMs": 1645,
+          "completedUsers": 3,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        },
+        "B": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 2,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.6666666666666666,
+          "errorRate": 0.3333333333333333,
+          "medianCompletedMs": 2063.5,
+          "completedUsers": 2,
+          "copyUsers": 2,
+          "copyRate": 1,
+          "ratingCount": 1,
+          "meanSatisfaction": 3
+        }
+      }
+    },
+    {
+      "day": 13,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 3,
+          "completed": 2,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.6666666666666666,
+          "errorRate": 0.3333333333333333,
+          "medianCompletedMs": 1490.5,
+          "completedUsers": 2,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 5
+        },
+        "B": {
+          "exposed": 0,
+          "started": 4,
+          "completed": 3,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.75,
+          "errorRate": 0.25,
+          "medianCompletedMs": 2321,
+          "completedUsers": 3,
+          "copyUsers": 2,
+          "copyRate": 0.6666666666666666,
+          "ratingCount": 3,
+          "meanSatisfaction": 3.3333333333333335
+        }
+      }
+    },
+    {
+      "day": 14,
+      "variants": {
+        "A": {
+          "exposed": 0,
+          "started": 1,
+          "completed": 1,
+          "failed": 0,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 1,
+          "errorRate": 0,
+          "medianCompletedMs": 1206,
+          "completedUsers": 1,
+          "copyUsers": 0,
+          "copyRate": 0,
+          "ratingCount": 1,
+          "meanSatisfaction": 5
+        },
+        "B": {
+          "exposed": 0,
+          "started": 4,
+          "completed": 3,
+          "failed": 1,
+          "incomplete": 0,
+          "ambiguous": 0,
+          "orphaned": 0,
+          "completionRate": 0.75,
+          "errorRate": 0.25,
+          "medianCompletedMs": 1582,
+          "completedUsers": 3,
+          "copyUsers": 2,
+          "copyRate": 0.6666666666666666,
+          "ratingCount": 0,
+          "meanSatisfaction": null
+        }
+      }
+    }
+  ],
+  "actual": {
+    "source": "actual",
+    "uniqueEvents": 0,
+    "duplicateEvents": 0,
+    "variants": {
+      "A": {
+        "exposed": 0,
+        "started": 0,
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": null,
+        "errorRate": null,
+        "medianCompletedMs": null,
+        "completedUsers": 0,
+        "copyUsers": 0,
+        "copyRate": null,
+        "ratingCount": 0,
+        "meanSatisfaction": null
+      },
+      "B": {
+        "exposed": 0,
+        "started": 0,
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": null,
+        "errorRate": null,
+        "medianCompletedMs": null,
+        "completedUsers": 0,
+        "copyUsers": 0,
+        "copyRate": null,
+        "ratingCount": 0,
+        "meanSatisfaction": null
+      }
+    }
+  },
+  "actualDays": 0,
+  "actualCoverage": "controlled snapshots only"
+}

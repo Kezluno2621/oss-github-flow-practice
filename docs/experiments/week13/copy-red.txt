@@ -1,0 +1,26 @@
+exit=1
+(node:34648) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/unit/week13-copy.test.mjs
+  ● copies only a finite numeric result and propagates failure
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "function"
+    Received: "undefined"
+
+      3 |
+      4 | test('copies only a finite numeric result and propagates failure', async () => {
+    > 5 |   expect(typeof lean.copyResult).toBe('function');
+        |                                  ^
+      6 |   const seen=[];
+      7 |   await lean.copyResult('1.01', async (text)=>seen.push(text));
+      8 |   expect(seen).toEqual(['1.01']);
+
+      at Object.<anonymous> (tests/unit/week13-copy.test.mjs:5:34)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.298 s
+Ran all test suites within paths "tests/unit/week13-copy.test.mjs".

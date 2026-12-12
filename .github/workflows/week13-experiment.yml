@@ -1,0 +1,52 @@
+name: Week 13 Lean experiment
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '23 0 * * 1'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit
+      - run: npm run test:coverage
+      - run: npm --prefix frontend run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test tests/e2e/week13-lean.spec.mjs
+      - run: node scripts/week13-report.mjs reports/week13
+      - run: cat reports/week13/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: week13-experiment-report
+          path: reports/week13
+  issue:
+    if: github.repository == 'Kezluno2621/oss-github-flow-practice' && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && vars.WEEK13_TRACKING_ISSUE != ''
+    needs: report
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: week13-experiment-report
+      - name: Post the data-source separated report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE: ${{ vars.WEEK13_TRACKING_ISSUE }}
+        run: |
+          [[ "$ISSUE" =~ ^[0-9]+$ ]]
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file report.md
