@@ -59,7 +59,7 @@ Hobby Runtime Logs 보존 기간은 1시간이다. 대시보드는 Observability
 
 GitHub Actions는 `main` 푸시, 매일 오전 9시(한국 시간) 예약, 수동 요청에서 공개 프런트엔드와 API를 검사한다. 푸시 실행에서는 배포된 SHA를 확인하며 최대 24회 시도한다. 예약·수동 실행은 최대 5회 시도한다. 요청별 타임아웃은 8초, 재시도 간격은 10초다. 최종 실패는 작업 실패와 실행 요약에 남는다. 자동·수동 실측은 성공했으며 첫 예약 실행은 검증 시점에 도래하지 않았다. [main 자동 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48978203401) · [수동 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48978273979)
 
-장애 시 Vercel 프로젝트의 **Instant Rollback**에서 이전 정상 Production 배포를 복원할 수 있다. 이후 잘못된 변경을 Git에서 되돌려 `main`과 Production을 다시 맞추고 공개 검사를 수동 실행한다. 컨테이너 배포는 마지막 정상 GHCR 다이제스트를 사용한다. [Vercel 노드 런타임](https://vercel.com/docs/functions/runtimes/node-js) · [Vercel Instant Rollback](https://vercel.com/docs/deployments/instant-rollback)
+장애 시 Vercel 프로젝트의 **Instant Rollback**에서 직전 Production 배포를 복원할 수 있다. 롤백 중에는 Production 도메인 자동 할당이 중단된다. Git에서 잘못된 변경을 되돌린 뒤 **Undo Rollback**에서 정상 배포를 승격해 자동 할당을 재개하고 공개 검사를 수동 실행한다. 컨테이너 배포는 마지막 정상 GHCR 다이제스트를 사용한다. [Vercel 노드 런타임](https://vercel.com/docs/functions/runtimes/node-js) · [Vercel Instant Rollback](https://vercel.com/docs/instant-rollback)
 
 ## 기존 10주차 구현 및 Cloud Run 선택 배포
 
