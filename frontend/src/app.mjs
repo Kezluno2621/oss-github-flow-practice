@@ -8,7 +8,23 @@ const submit = form.querySelector('button');
 const aInput = form.elements.a;
 const bInput = form.elements.b;
 
-document.querySelector('#mode').textContent = apiBase ? '서버 API에서 계산' : '브라우저에서 계산';
+const modeSelect = document.querySelector('#calculation-mode');
+const apiOption = modeSelect.querySelector('[value="api"]');
+const mode = document.querySelector('#mode');
+if (apiBase) apiOption.textContent = '외부 서버 API';
+
+function showMode() {
+  mode.textContent = modeSelect.value === 'browser'
+    ? '브라우저에서 계산'
+    : apiBase ? '외부 서버 API에서 계산' : 'Vercel 서버리스 API에서 계산';
+}
+
+modeSelect.addEventListener('change', () => {
+  error.hidden = true;
+  output.value = '—';
+  showMode();
+});
+showMode();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -26,9 +42,10 @@ form.addEventListener('submit', async (event) => {
   }
 
   submit.disabled = true;
+  modeSelect.disabled = true;
   try {
     let result;
-    if (apiBase) {
+    if (modeSelect.value === 'api') {
       const response = await fetch(apiBase + '/api/calculate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -52,9 +69,10 @@ form.addEventListener('submit', async (event) => {
     }
   } catch {
     output.value = '—';
-    error.textContent = '계산 요청을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    error.textContent = 'API 계산을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.';
     error.hidden = false;
   } finally {
     submit.disabled = false;
+    modeSelect.disabled = false;
   }
 });

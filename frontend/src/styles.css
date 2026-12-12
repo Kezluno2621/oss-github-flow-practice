@@ -99,3 +99,20 @@ output {
 @media (max-width: 360px) {
   .operands { grid-template-columns: 1fr; }
 }
+
+.calculation-mode {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 13px;
+}
+.calculation-mode select {
+  max-width: 65%;
+  padding: 8px;
+  color: inherit;
+  background: #f7f8ff;
+  border: 1px solid #cbd4f1;
+  border-radius: 9px;
+  font: inherit;
+}
