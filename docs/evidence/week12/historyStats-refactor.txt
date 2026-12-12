@@ -1,0 +1,16 @@
+node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --no-color
+exit=0
+(node:27400) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Test Suites: 6 passed, 6 total
+Tests:       7 passed, 7 total
+Snapshots:   0 total
+Time:        1.154 s
+Ran all test suites.
+
+node --test existing JavaScript suites
+exit=0
+ℹ tests 23
+ℹ pass 23
+ℹ fail 0

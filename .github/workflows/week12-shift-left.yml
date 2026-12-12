@@ -1,0 +1,115 @@
+name: Week 12 Shift-Left
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      capture_failure:
+        description: Run an isolated, expected Playwright failure and collect its screenshot
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Week 12 Jest coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-audit
+      - run: npm run test:coverage
+      - name: Record coverage in the run summary
+        if: always()
+        run: |
+          if [[ -f coverage/coverage-summary.json ]]; then
+            node -e 'const { total } = require("./coverage/coverage-summary.json"); for (const key of ["statements","branches","functions","lines"]) console.log("- " + key + ": " + total[key].pct + "%");' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Coverage summary was not generated.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week12-jest-coverage
+          path: coverage/
+      - run: python -m unittest discover -v
+      - run: npm test
+      - run: node --test server/api.test.js server/vercel-api.test.mjs server/week11.test.mjs
+      - run: npm --prefix frontend run build
+
+  e2e:
+    name: Week 12 Chromium E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit
+      - run: npm --prefix frontend run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week12-playwright
+          path: |
+            playwright-report/
+            test-results/
+
+  capture:
+    name: Week 12 failure capture
+    if: github.event_name == 'workflow_dispatch' && inputs.capture_failure
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit
+      - run: npm --prefix frontend run build
+      - run: npx playwright install --with-deps chromium
+      - name: Require expected assertion failure and an actual screenshot
+        env:
+          WEEK12_CAPTURE_FAILURE: '1'
+          FORCE_COLOR: '0'
+        run: |
+          set +e
+          npm run test:e2e -- --grep @capture > capture.log 2>&1
+          code=$?
+          set -e
+          cat capture.log
+          test "$code" -eq 1
+          grep -q 'intentionally-false-result' capture.log
+          grep -q 'Received:.*10' capture.log
+          test -n "$(find test-results -name 'test-failed-*.png' -print -quit)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: week12-controlled-failure
+          path: |
+            capture.log
+            playwright-report/
+            test-results/

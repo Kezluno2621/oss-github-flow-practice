@@ -1,0 +1,27 @@
+node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --no-color --runTestsByPath tests/unit/filterHistory.test.mjs
+exit=1
+(node:36768) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/unit/filterHistory.test.mjs
+  ● history operation filter handles normal and boundary inputs
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "function"
+    Received: "undefined"
+
+      3 |
+      4 | test('history operation filter handles normal and boundary inputs', () => {
+    > 5 |   expect(typeof api.filterHistory).toBe('function');
+        |                                    ^
+      6 |   const add = {operation: 'add', result: 4};
+      7 |   const square = {operation: 'square', result: 9};
+      8 |   const rows = [add, null, square, {operation: 'add', result: Infinity}, {}];
+
+      at Object.<anonymous> (tests/unit/filterHistory.test.mjs:5:36)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.159 s
+Ran all test suites within paths "tests/unit/filterHistory.test.mjs".
