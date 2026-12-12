@@ -8,6 +8,8 @@
 
 [페르소나](experiments/week13/personas.json) · [시나리오](experiments/week13/scenarios.md) · [LLM 작업 기록](experiments/week13/llm-prompts.md) · [응답 JSON](experiments/week13/feedback.json) · [CSV](experiments/week13/feedback.csv) · [기존 서비스 실행 관찰](experiments/week13/baseline-observations.json)
 
+사용자 스토리 · 계산 결과를 다른 문서에 옮기는 사용자로서, 보이는 결과를 한 번에 복사해 다시 입력하는 수고를 줄이고 싶다. 브라우저 내 복사라서 패키지나 외부 저장이 필요 없고, API·화면·계측 변경 범위가 작다.
+
 ## Measure
 
 사전등록은 구현 및 시뮬레이션 전에 커밋했다. 가설은 결과를 복사하는 B의 완료 사용자 중 20% 이상이 복사를 사용하고, 계산 완료율 감소와 오류율 증가는 각각 최대 5%p라는 것이다. 관측 14일과 군별 고유 노출 30명 및 시작 30회를 모두 충족해야 본 판정을 한다. 익명 브라우저 UUID와 별도 솔트로 `calculator-lean-v1`을 50:50 배정한다. 11주차 UI 군은 별도로 기록한다. 양쪽에서 선택 평점을 수집한다. 결과를 롤백할 때는 `FF_WEEK13_IMPROVED_FLOW=false`로 설정하고 다시 배포한다. 플랫폼 배포 장애 시 Vercel의 이전 Production 배포로 롤백할 수 있다.
@@ -18,7 +20,7 @@
 
 2026-12-13 01:13:31–01:13:38 KST에 Production에서 통제 브라우저 검사 2건을 수행했다. 군별 검사 ID 1개, 시작 2건, 완료 1건, 의도한 0 나누기 실패 1건, 자동화 평점 4점 1건이다. B에서만 실제 클립보드 값 10과 복사 이벤트를 확인했다. 이벤트 API는 표본 요청을 HTTP 200으로 수락했다. 이 오류율과 평점을 사용자 지표로 해석할 수 없다.
 
-연속 데이터 누락 범위는 미확인이다. Vercel Hobby Runtime Logs의 1시간 보존으로 이 구성에서 연속 14일 수집을 보증할 수 없다. 저장소에는 통제된 검사 캡처만 있다. 14일 운영과 실사용자 표본은 미완료이며, 12월 27일 01:13 KST는 시작 측정 시각에 14일을 더한 시점이다. 요청 수락 증빙과 Vercel 대시보드 직접 확인은 구분한다.
+연속 데이터 누락 범위는 미확인이다. Vercel Hobby Runtime Logs의 1시간 보존으로 이 구성에서 연속 14일 수집을 보증할 수 없다. 저장소에는 통제된 검사 캡처만 있다. 14일 운영과 실사용자 표본은 미완료이며, 12월 27일 01:13 KST는 시작 측정 시각에 14일을 더한 시점이다. Vercel Runtime Logs에서 13개 캡처 이벤트 중 화면에 표시된 11개의 이벤트 ID를 대조했다. B의 결과 복사·완료·오류·평점과 A의 완료·오류·평점이 포함됐다. 완료 시간 중앙값은 A 258ms, B 228ms였다. 기존 11주차 이력 이벤트는 이 실험에 합산하지 않았다. 13주차의 계산 기록 활용률은 별도 계측하지 않아 미측정이다.
 
 [Production](https://oss-github-flow-practice.vercel.app/) · [Preview B 확인](https://oss-github-flow-practice-git-week13-lean-startup-9a1bdf-kezluno.vercel.app) · [Production 검사 원본](experiments/week13/actual-probe.json) · [Vercel Runtime Logs 공식 문서](https://vercel.com/docs/logs/runtime)
 
