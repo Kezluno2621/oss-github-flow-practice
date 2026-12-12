@@ -13,6 +13,7 @@ export async function monitorExperiment({env,store,probe}){
   const flagActive=leanAssignment(actor,env).enrolled&&
     (env[LEAN_FLAG+'_PERCENT']===undefined||Number(env[LEAN_FLAG+'_PERCENT'])===100);
   try{
+    if(!await store.consent(null,'supported'))throw new Error('Enrollment schema is not current');
     let eventId=null;
     if(probe){
       eventId=randomUUID();
@@ -25,7 +26,10 @@ export async function monitorExperiment({env,store,probe}){
     }
     const snapshot=await store.snapshot(eventId,probe&&flagActive,probe);
     if(probe&&!snapshot.probe_verified)throw new Error('Probe read-back failed');
-    return {...experimentStatus(snapshot,flagActive),storageVerified:probe&&snapshot.probe_verified,flagActive};
+    const status=experimentStatus(snapshot,flagActive);
+    const enrollmentOpen=await store.consent(null,'open');
+    if(flagActive&&status.status==='MEASURING'&&!enrollmentOpen)throw new Error('Enrollment window did not open');
+    return {...status,storageVerified:Boolean(probe&&snapshot.probe_verified),enrollmentOpen,flagActive};
   }catch{
     throw new ApiError(503,'MONITOR_STORE_FAILED','The experiment database could not be verified.');
   }
