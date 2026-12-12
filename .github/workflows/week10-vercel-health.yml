@@ -59,4 +59,5 @@ jobs:
         run: node scripts/check-vercel.mjs https://oss-github-flow-practice.vercel.app
       - name: Record overall result
         if: always()
-        run: printf '\nJob result: **%s**\n' '${{ job.status }}' >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          printf '\nJob result: **%s**\n' '${{ job.status }}' >> "$GITHUB_STEP_SUMMARY"
