@@ -1,0 +1,56 @@
+{
+  "healthy": {
+    "environment": "isolated-local-http",
+    "scenario": "healthy",
+    "stages": [
+      {
+        "percent": 1,
+        "status": "passed"
+      },
+      {
+        "percent": 10,
+        "status": "passed"
+      },
+      {
+        "percent": 50,
+        "status": "passed"
+      },
+      {
+        "percent": 100,
+        "status": "passed"
+      }
+    ],
+    "final": {
+      "previousHealthy": 50,
+      "current": 100
+    }
+  },
+  "controlled": {
+    "environment": "isolated-local-http",
+    "scenario": "controlled-failure",
+    "stages": [
+      {
+        "percent": 1,
+        "status": "passed"
+      },
+      {
+        "percent": 10,
+        "status": "passed"
+      },
+      {
+        "percent": 50,
+        "status": "failed",
+        "reason": "health must return HTTP 200\n\n503 !== 200\n"
+      }
+    ],
+    "rollback": {
+      "status": "passed",
+      "restored": 10,
+      "health": "ok"
+    },
+    "final": {
+      "previousHealthy": 1,
+      "current": 10
+    }
+  }
+}
