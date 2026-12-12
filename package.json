@@ -1,6 +1,6 @@
 {
   "name": "@kezluno2621/oss-github-flow-practice",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "JavaScript calculator for the OSS GitHub Flow practice",
   "main": "./js/calculator.js",
   "files": [
