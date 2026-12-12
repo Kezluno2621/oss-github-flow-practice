@@ -121,6 +121,11 @@ Uptime check 및 알림 정책을 만들 때는 비용 승인 후 HTTPS `/health
 
 ## 실행 증빙
 
+- **Vercel Production** [공개 계산기](https://oss-github-flow-practice.vercel.app/) · [Production 배포 상세](https://vercel.com/kezluno/oss-github-flow-practice/JAg3P1KpyUjeXfJP3Ri8LEBubmuV). 로그인 정보가 없는 Chrome 세션에서 HTTP 200과 계산기 화면을 확인했다. 너비 390px에서 사칙연산 및 빈 입력·0 나누기 오류 처리를 검증했다.
+- 로컬 Chrome의 1200px 브라우저 계산과 320px HTTP API 연동에서도 사칙연산 4개와 입력 오류 2개를 검증했다. 두 화면에서 가로 넘침이 없었다.
+- [최신 구현 PR 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976410949)와 [main 자동 빌드·푸시](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976485742)가 통과했다. 병합 커밋은 [715e9bc](https://github.com/Kezluno2621/oss-github-flow-practice/commit/715e9bc)다.
+- [GHCR API 이미지](https://github.com/Kezluno2621/oss-github-flow-practice/pkgs/container/oss-github-flow-practice-api)는 `sha-715e9bcdfcc4e9c58a08c2ad1d42e2a8cebcd902`로 게시되었다. 다이제스트는 `sha256:92a750420a2ec5deb5cabcd394978eb1a04c0b0b99cc48550d4e8c40d6a8512e`다. 이 PC에서 해당 이미지를 pull하고 `/health`, 버전, 계산 결과 4, CORS와 422 오류 응답을 다시 확인했다.
+- [main Cloud Run 단계](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976485742)는 승인 변수 미설정으로 건너뛰었다. 공개 계산기는 현재 브라우저에서 계산한다.
 - [구현 PR #15](https://github.com/Kezluno2621/oss-github-flow-practice/pull/15) 및 [Vercel Preview 상태](https://github.com/Kezluno2621/oss-github-flow-practice/pull/15#issuecomment-7651854695)의 Ready를 확인했다. [PR Preview URL](https://oss-github-flow-practice-git-week10-multi-platfo-28ecc0-kezluno.vercel.app)은 비로그인 요청을 Vercel 로그인으로 보냈다.
 - 로컬 Python 테스트 9개, npm 테스트 5개, API 테스트 7개 및 프런트엔드 빌드가 통과했다. [최초 PR 테스트와 컨테이너 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976101655)에서도 통과했다.
 - 구현 커밋은 [브라우저 계산기 및 API](https://github.com/Kezluno2621/oss-github-flow-practice/commit/5680585), [CI 및 배포 파이프라인](https://github.com/Kezluno2621/oss-github-flow-practice/commit/9d5e879)이다.
