@@ -1,0 +1,27 @@
+node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --no-color --runTestsByPath tests/unit/squareRoot.test.mjs
+exit=1
+(node:18480) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/unit/squareRoot.test.mjs
+  ● square root handles normal and boundary inputs
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "function"
+    Received: "undefined"
+
+      3 |
+      4 | test('square root handles normal and boundary inputs', () => {
+    > 5 |   expect(typeof api.squareRoot).toBe('function');
+        |                                 ^
+      6 |   expect(api.squareRoot(81)).toBe(9);
+      7 |   expect(api.squareRoot(0)).toBe(0);
+      8 |   expect(api.squareRoot(2)).toBeCloseTo(1.41421356);
+
+      at Object.<anonymous> (tests/unit/squareRoot.test.mjs:5:33)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.378 s
+Ran all test suites within paths "tests/unit/squareRoot.test.mjs".

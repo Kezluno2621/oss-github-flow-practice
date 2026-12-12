@@ -218,3 +218,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Week 12 test outputs
+node_modules/
+coverage/
+playwright-report/
+test-results/

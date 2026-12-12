@@ -1,0 +1,15 @@
+npm run test:e2e -- --grep @capture
+exit=1
+  x  1 tests\e2e\calculator.spec.mjs:59:1 › @capture controlled screenshot probe (1.6s)
+  1) tests\e2e\calculator.spec.mjs:59:1 › @capture controlled screenshot probe ─────────────────────
+    Expected: "intentionally-false-result"
+    Received: "10"
+    > 62 |   await expect(page.getByRole('status')).toHaveText('intentionally-false-result', {timeout:500});
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\calculator--capture-controlled-screenshot-probe\test-failed-1.png
+    Error Context: test-results\calculator--capture-controlled-screenshot-probe\error-context.md
+    Error Context: test-results\calculator--capture-controlled-screenshot-probe\error-context.md
+    test-results\calculator--capture-controlled-screenshot-probe\trace.zip
+        npx playwright show-trace test-results\calculator--capture-controlled-screenshot-probe\trace.zip
+  1 failed
+    tests\e2e\calculator.spec.mjs:59:1 › @capture controlled screenshot probe ──────────────────────

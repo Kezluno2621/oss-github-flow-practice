@@ -1,0 +1,107 @@
+[
+  {
+    "commit": "537cb32c510e538790ba1515996a1f31f0851e4c",
+    "exit": 1,
+    "log": "percentage-red.txt",
+    "feature": "percentage",
+    "phase": "red"
+  },
+  {
+    "commit": "f965f80b91987030f331b37ca80a050c52919287",
+    "exit": 0,
+    "log": "percentage-green.txt",
+    "feature": "percentage",
+    "phase": "green"
+  },
+  {
+    "commit": "2c9abe173d27eedeef3773110dc38379e639fb99",
+    "exit": 0,
+    "log": "percentage-refactor.txt",
+    "feature": "percentage",
+    "phase": "refactor"
+  },
+  {
+    "commit": "be0fdc2469569df4a1898ceb685004f9f32bef7f",
+    "exit": 1,
+    "log": "squareRoot-red.txt",
+    "feature": "squareRoot",
+    "phase": "red"
+  },
+  {
+    "commit": "1af855bdfd0da9bd9ea91cd67b131fbd80d29dec",
+    "exit": 0,
+    "log": "squareRoot-green.txt",
+    "feature": "squareRoot",
+    "phase": "green"
+  },
+  {
+    "commit": "5c55786942e58cc4671f5ba35caeba3494d44535",
+    "exit": 0,
+    "log": "squareRoot-refactor.txt",
+    "feature": "squareRoot",
+    "phase": "refactor"
+  },
+  {
+    "commit": "c5cff35f50e1b1cc3741bd18719dd476e8d65378",
+    "exit": 1,
+    "log": "roundPrecision-red.txt",
+    "feature": "roundPrecision",
+    "phase": "red"
+  },
+  {
+    "commit": "7e6444e72ec67815c80d849e18bb2b42062a1c52",
+    "exit": 0,
+    "log": "roundPrecision-green.txt",
+    "feature": "roundPrecision",
+    "phase": "green"
+  },
+  {
+    "commit": "9fae438c4175fed33de6b2071426b749edd792e9",
+    "exit": 0,
+    "log": "roundPrecision-refactor.txt",
+    "feature": "roundPrecision",
+    "phase": "refactor"
+  },
+  {
+    "commit": "8759d5f190749ac36b7c363a8a3f8d84b8104e01",
+    "exit": 1,
+    "log": "filterHistory-red.txt",
+    "feature": "filterHistory",
+    "phase": "red"
+  },
+  {
+    "commit": "da70040ed65358f74c3661e0db98d6dafb6d738a",
+    "exit": 0,
+    "log": "filterHistory-green.txt",
+    "feature": "filterHistory",
+    "phase": "green"
+  },
+  {
+    "commit": "4370b4dbb414d4cd484eff5b474c6002a95e5a71",
+    "exit": 0,
+    "log": "filterHistory-refactor.txt",
+    "feature": "filterHistory",
+    "phase": "refactor"
+  },
+  {
+    "commit": "57c683df35bb5484c3e805d3c3377b9901f2a9eb",
+    "exit": 1,
+    "log": "historyStats-red.txt",
+    "feature": "historyStats",
+    "phase": "red"
+  },
+  {
+    "phase": "green",
+    "feature": "historyStats",
+    "commit": "3e32c38ee02f707363b3f365c3ac321e7e01dd30",
+    "log": "historyStats-green.txt",
+    "exit": 0
+  },
+  {
+    "phase": "refactor",
+    "feature": "historyStats",
+    "commit": "d624ac499bd377e1a2731a3787efa31001c4c422",
+    "log": "historyStats-refactor.txt",
+    "exit": 0
+  }
+]

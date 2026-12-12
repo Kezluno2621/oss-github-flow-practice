@@ -25,4 +25,6 @@ await writeFile(new URL('calculator.mjs', output), 'const module = { exports: {}
   + sharedSource + '\nexport default module.exports;\n');
 await writeFile(new URL('config.mjs', output), 'export const apiBase = ' + JSON.stringify(apiBase) + ';\n');
 
-await copyFile(new URL('../shared/week11.mjs', root), new URL('week11.mjs', output));
+for (const file of ['week11.mjs', 'week12-number.mjs', 'week12-history.mjs']) {
+  await copyFile(new URL('../shared/' + file, root), new URL(file, output));
+}

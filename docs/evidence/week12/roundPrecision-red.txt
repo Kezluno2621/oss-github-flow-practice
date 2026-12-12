@@ -1,0 +1,27 @@
+node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --no-color --runTestsByPath tests/unit/roundPrecision.test.mjs
+exit=1
+(node:32952) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/unit/roundPrecision.test.mjs
+  ● rounding to decimal places handles normal and boundary inputs
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "function"
+    Received: "undefined"
+
+      3 |
+      4 | test('rounding to decimal places handles normal and boundary inputs', () => {
+    > 5 |   expect(typeof api.roundPrecision).toBe('function');
+        |                                     ^
+      6 |   expect(api.roundPrecision(1.005, 2)).toBe(1.01);
+      7 |   expect(api.roundPrecision(-2.5, 0)).toBe(-3);
+      8 |   expect(api.roundPrecision(1.23456789e-7, 9)).toBe(1.23e-7);
+
+      at Object.<anonymous> (tests/unit/roundPrecision.test.mjs:5:37)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.165 s
+Ran all test suites within paths "tests/unit/roundPrecision.test.mjs".

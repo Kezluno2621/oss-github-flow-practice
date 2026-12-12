@@ -1,6 +1,6 @@
 import calculator from './calculator.mjs';
 import { apiBase } from './config.mjs';
-import { OPERATIONS } from './week11.mjs';
+import { OPERATIONS, UNARY_OPERATIONS } from './week11.mjs';
 import { flagHeaders, record, track } from './week11-ui.mjs';
 
 const form = document.querySelector('#calculator');
@@ -28,6 +28,18 @@ modeSelect.addEventListener('change', () => {
 });
 showMode();
 
+const hints = new Map([
+  ['percentage', '첫 번째 숫자는 기준값, 두 번째 숫자는 비율(%)이에요.'],
+  ['sqrt', '첫 번째 숫자에 0 이상의 값을 입력해 주세요.'],
+  ['round', '두 번째 숫자에 소수 자릿수(0~10)를 입력해 주세요.'],
+]);
+form.addEventListener('change', (event) => {
+  if (event.target.name !== 'operation') return;
+  const hint = document.querySelector('#operation-hint');
+  hint.textContent = hints.get(event.target.value) ?? '';
+  hint.hidden = !hint.textContent;
+});
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
   error.hidden = true;
@@ -37,13 +49,23 @@ form.addEventListener('submit', async (event) => {
   track('calculation_started', 'started', feature);
   const fail = () => track('calculation_error', 'error', feature);
   const a = aInput.valueAsNumber;
-  const b = operation === 'square' ? 0 : bInput.valueAsNumber;
+  const b = UNARY_OPERATIONS.has(operation) ? 0 : bInput.valueAsNumber;
   const badInput = !Number.isFinite(a) ? aInput : !Number.isFinite(b) ? bInput : null;
   if (badInput || (['divide', 'remainder'].includes(operation) && b === 0)) {
     output.value = '—';
     error.textContent = badInput ? '두 칸에 숫자를 입력해 주세요.' : '0으로 나눌 수 없어요.';
     error.hidden = false;
     (badInput ?? bInput).focus();
+    fail();
+    return;
+  }
+
+  const domainError = operation === 'sqrt' && a < 0 ? '제곱근은 0 이상의 숫자가 필요해요.'
+    : operation === 'round' && (!Number.isInteger(b) || b < 0 || b > 10) ? '반올림 자릿수는 0~10의 정수여야 해요.' : '';
+  if (domainError) {
+    output.value = '—';
+    error.textContent = domainError;
+    error.hidden = false;
     fail();
     return;
   }

@@ -1,0 +1,27 @@
+node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --no-color --runTestsByPath tests/unit/historyStats.test.mjs
+exit=1
+(node:36568) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/unit/historyStats.test.mjs
+  ● history statistics handles normal and boundary inputs
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "function"
+    Received: "undefined"
+
+      3 |
+      4 | test('history statistics handles normal and boundary inputs', () => {
+    > 5 |   expect(typeof api.historyStats).toBe('function');
+        |                                   ^
+      6 |   const rows = [{operation:'add',result:4}, {operation:'subtract',result:-2}, {operation:'add',result:10}, null];
+      7 |   expect(api.historyStats(rows)).toEqual({count:3,min:-2,max:10,average:4});
+      8 |   expect(api.historyStats([])).toEqual({count:0,min:null,max:null,average:null});
+
+      at Object.<anonymous> (tests/unit/historyStats.test.mjs:5:35)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.164 s
+Ran all test suites within paths "tests/unit/historyStats.test.mjs".

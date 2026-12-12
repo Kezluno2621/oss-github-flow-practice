@@ -1,0 +1,27 @@
+node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --no-color --runTestsByPath tests/unit/percentage.test.mjs
+exit=1
+(node:32488) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL tests/unit/percentage.test.mjs
+  ● percentage calculation handles normal and boundary inputs
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "function"
+    Received: "undefined"
+
+      3 |
+      4 | test('percentage calculation handles normal and boundary inputs', () => {
+    > 5 |   expect(typeof api.percentage).toBe('function');
+        |                                 ^
+      6 |   expect(api.percentage(80, 25)).toBe(20);
+      7 |   expect(api.percentage(-80, 0)).toBe(0);
+      8 |   expect(api.percentage(80, -25)).toBe(-20);
+
+      at Object.<anonymous> (tests/unit/percentage.test.mjs:5:33)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.164 s
+Ran all test suites within paths "tests/unit/percentage.test.mjs".

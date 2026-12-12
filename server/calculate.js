@@ -24,11 +24,14 @@ function calculate(input) {
   if (operation === 'divide' && b === 0) {
     throw new ApiError(422, 'DIVIDE_BY_ZERO', 'Cannot divide by zero.');
   }
-  const result = evaluate(a, b);
+  return finiteResult(operation, evaluate(a, b));
+}
+
+function finiteResult(operation, result) {
   if (!Number.isFinite(result)) {
     throw new ApiError(422, 'RESULT_OUT_OF_RANGE', 'The result is outside the supported range.');
   }
   return { operation, result };
 }
 
-module.exports = { ApiError, calculate };
+module.exports = { ApiError, calculate, finiteResult };

@@ -1,3 +1,4 @@
+import { filterHistory, historyStats } from './week12-history.mjs';
 import { FLAGS, anonymousId, experimentVariant, inRollout } from './week11.mjs';
 
 const read = (key) => {
@@ -17,6 +18,9 @@ const demo = document.querySelector('#rollout-demo');
 const mode = document.querySelector('#calculation-mode');
 const historyPanel = document.querySelector('#history');
 const historyList = historyPanel.querySelector('ol');
+const historyFilter = document.querySelector('#history-filter');
+const historyStatistics = document.querySelector('#history-stats');
+historyFilter.addEventListener('change', renderHistory);
 const advancedButtons = document.querySelectorAll('[data-advanced]');
 const labels = ['계산 기록', '확장 연산', '새 계산기 UI'];
 let sessionExposure;
@@ -66,13 +70,18 @@ let demoHistory = [];
 let liveHistory = history();
 
 function renderHistory() {
-  const entries = demo.value === '' ? liveHistory : demoHistory;
+  const entries = filterHistory(demo.value === '' ? liveHistory : demoHistory, historyFilter.value);
   historyList.replaceChildren(...entries.map(({ operation, result }) => {
     const item = document.createElement('li');
     item.textContent = operation + ' → ' + result;
     return item;
   }));
   historyPanel.querySelector('p').hidden = entries.length > 0;
+  const { count, average, min, max } = historyStats(entries);
+  const format = (n) => n.toLocaleString('ko-KR', { maximumFractionDigits: 10 });
+  historyStatistics.textContent = count
+    ? count + '건 · 평균 ' + format(average) + ' · 최소 ' + format(min) + ' · 최대 ' + format(max)
+    : '0건';
 }
 
 export function record(operation, result) {
