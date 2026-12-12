@@ -42,7 +42,7 @@ function endpoint(route, method, handle) {
           headers.Allow = method;
           throw new ApiError(405, 'METHOD_NOT_ALLOWED', 'Method not allowed.');
         }
-        payload = await handle(request);
+        payload = await handle(request, headers);
       } catch (error) {
         const failure = error instanceof ApiError
           ? error

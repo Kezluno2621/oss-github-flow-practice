@@ -1,0 +1,33 @@
+name: Week 13 Daily live experiment
+on:
+  schedule:
+    - cron: '13 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: week13-daily-production
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Verify Production, write a controlled probe, and report
+        env:
+          WEEK13_MONITOR_SECRET: ${{ secrets.WEEK13_MONITOR_SECRET }}
+        run: node scripts/week13-live-report.mjs probe
+      - if: always()
+        run: cat reports/week13-live/live-status.md >> "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: week13-live-report
+          path: reports/week13-live
+          if-no-files-found: error

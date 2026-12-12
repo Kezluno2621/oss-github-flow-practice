@@ -27,8 +27,17 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test tests/e2e/week13-lean.spec.mjs
       - run: node scripts/week13-report.mjs reports/week13
-      - run: cat reports/week13/report.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - name: Query durable Production aggregates
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        env:
+          WEEK13_MONITOR_SECRET: ${{ secrets.WEEK13_MONITOR_SECRET }}
+        run: node scripts/week13-live-report.mjs read reports/week13
+      - if: always()
+        run: |
+          cat reports/week13/report.md >> "$GITHUB_STEP_SUMMARY"
+          if test -f reports/week13/live-status.md; then cat reports/week13/live-status.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - if: always()
+        uses: actions/upload-artifact@v6
         with:
           name: week13-experiment-report
           path: reports/week13
@@ -40,7 +49,7 @@ jobs:
       actions: read
       issues: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: week13-experiment-report
       - name: Post the data-source separated report
@@ -49,4 +58,11 @@ jobs:
           ISSUE: ${{ vars.WEEK13_TRACKING_ISSUE }}
         run: |
           [[ "$ISSUE" =~ ^[0-9]+$ ]]
-          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file report.md
+          {
+            cat report.md
+            if test -f live-status.md; then cat live-status.md; fi
+          } > combined.md
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file combined.md
+          if test -f live-status.json && jq -e '.status == "READY_FOR_DECISION"' live-status.json > /dev/null; then
+            gh issue comment 28 --repo "$GITHUB_REPOSITORY" --body-file live-status.md
+          fi

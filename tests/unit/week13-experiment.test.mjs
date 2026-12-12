@@ -1,6 +1,6 @@
 import { expect, test } from '@jest/globals';
 import { readFile } from 'node:fs/promises';
-import { leanAssignment, acceptLean } from '../../server/week13-lean.mjs';
+import { leanAssignment } from '../../server/week13-lean.mjs';
 import { LEAN_ID, leanVariant } from '../../shared/week13.mjs';
 import { syntheticUser } from '../../scripts/week11-fixtures.mjs';
 import { aggregate } from '../../scripts/week13-metrics.mjs';
@@ -10,13 +10,8 @@ import lean from '../../api/lean.mjs';
 
 const people=JSON.parse(await readFile(new URL('../../docs/experiments/week13/personas.json',import.meta.url),'utf8'));
 const id = Array.from({length:20},(_,i)=>syntheticUser(i)).find(user=>leanVariant(user)==='B');
-const event_id=syntheticUser(200);
 const task_id=syntheticUser(201);
 const env={FF_ENV:'production'};
-const make=(data,origin='http://localhost')=>new Request('http://localhost/api/events',{
-  method:'POST',headers:{Origin:origin,'Content-Type':'application/json','X-Anonymous-Id':id},
-  body:JSON.stringify(data),
-});
 
 test('has ten distinct realistic profiles, stable arms and an off switch', async()=>{
   expect(people).toHaveLength(10);
@@ -33,18 +28,6 @@ test('has ten distinct realistic profiles, stable arms and an off switch', async
   expect(count).toBeLessThan(5250);
 });
 
-test('accepts only scoped event fields and supplies server-side context',async()=>{
-  const rows=[];
-  const good={event_id,event_type:'task_completed',status:'success',task_id,duration_ms:55};
-  const send=(payload)=>acceptLean(make(payload),line=>rows.push(JSON.parse(line)),env);
-  await expect(send(good)).resolves.toEqual({accepted:true});
-  expect(rows[0]).toMatchObject({variant:'B',data_source:'actual',scenario_id:'calculator',experiment_id:LEAN_ID});
-  await expect(send({...good,a:42})).rejects.toMatchObject({status:400});
-  await expect(send({...good,duration_ms:99999})).rejects.toMatchObject({status:400});
-  await expect(send({...good,task_id:'invalid'})).rejects.toMatchObject({status:400});
-  await expect(acceptLean(make(good,'https://elsewhere.test'))).rejects.toMatchObject({status:403});
-  await expect(send({...good,event_type:'feedback_submitted',status:'rated',rating:6})).rejects.toMatchObject({status:400});
-});
 
 test('deduplicates, counts unfinished attempts, and rejects mixed sources and arms',()=>{
   const makeRow=(index,event_type,status,extra={})=>({

@@ -14,7 +14,8 @@ export async function copyResult(result, writeText) {
 
 const statuses = new Map([
   ['experiment_exposure', 'exposed'], ['task_started','started'], ['task_completed','success'],
-  ['task_failed','error'], ['feature_used','used'], ['feedback_submitted','rated'],
+  ['task_failed','error'], ['feature_used','used'], ['result_copied','used'], ['feedback_submitted','rated'],
+  ['history_viewed','used'], ['history_filtered','used'], ['history_stats_viewed','used'],
 ]);
 
 export function leanPayload(input) {
