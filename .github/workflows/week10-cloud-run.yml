@@ -27,10 +27,10 @@ jobs:
       SOURCE_IMAGE: ${{ inputs.image }}
       SOURCE_DIGEST: ${{ inputs.digest }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: '24'
       - name: Check configuration and current main SHA
