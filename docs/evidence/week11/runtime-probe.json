@@ -1,0 +1,95 @@
+{
+  "source": "controlled-requests-on-live-production",
+  "deployment": {
+    "version": "1.0.1",
+    "commit": "f497527a624f7e040b94d986c9fcf73f6fa596c5"
+  },
+  "experiment": "calculator-ui-v1",
+  "variant": "A",
+  "checks": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "requestId": "533c6188-d182-4961-ba69-a713e3a5a414"
+    },
+    {
+      "path": "/api/flags",
+      "status": 200,
+      "requestId": "f56e9666-ca73-4537-acfc-71a4bf4458c4"
+    },
+    {
+      "path": "/api/flags",
+      "status": 200,
+      "requestId": "d1dc4c34-7dce-46f9-91cb-9b9adb5dac0c"
+    },
+    {
+      "path": "/api/calculate",
+      "status": 200,
+      "requestId": "9e55c4b5-73ef-4a4d-b276-a8e18ee671e0"
+    },
+    {
+      "path": "/api/calculate",
+      "status": 200,
+      "requestId": "48e1c725-19ea-4d36-9269-390fde39c8e0"
+    },
+    {
+      "path": "/api/calculate",
+      "status": 403,
+      "requestId": "82e23af2-bfc5-4adc-9251-b8bee4aeacef",
+      "code": "FEATURE_DISABLED"
+    },
+    {
+      "path": "/api/calculate",
+      "status": 422,
+      "requestId": "086f166c-4682-47df-bbc7-34c6fb9c23a9",
+      "code": "DIVIDE_BY_ZERO"
+    },
+    {
+      "path": "/api/events",
+      "status": 200,
+      "requestId": "b793ef08-26dd-40d7-9c81-fbd531a2b0f0",
+      "event_type": "experiment_exposure",
+      "event_id": "518cc706-2bea-4394-9248-db9d262044ee"
+    },
+    {
+      "path": "/api/events",
+      "status": 200,
+      "requestId": "8927d11a-df8c-468c-883d-bb1d9d26165a",
+      "event_type": "calculation_started",
+      "event_id": "918290e5-f2f1-443b-8e2a-1347f9bdd149"
+    },
+    {
+      "path": "/api/events",
+      "status": 200,
+      "requestId": "6e9c8f59-2a59-4b4d-a3a4-2da3645d4ed1",
+      "event_type": "calculation_success",
+      "event_id": "8e4e8adc-a605-4eb2-b7cc-f97311594f8c"
+    },
+    {
+      "path": "/api/events",
+      "status": 200,
+      "requestId": "b56c4171-99b6-47a1-b480-e3831c3c421e",
+      "event_type": "calculation_error",
+      "event_id": "7e4d3bfd-933c-40a6-a40a-bd97360d6f2f"
+    },
+    {
+      "path": "/api/events",
+      "status": 200,
+      "requestId": "b1bbdbca-8d10-4060-ba15-9aae2bca740b",
+      "event_type": "feature_used",
+      "event_id": "93ef0531-5c04-4995-ae42-d8dd93f30ac5"
+    },
+    {
+      "path": "/api/events",
+      "status": 400,
+      "requestId": "17097905-d034-4945-aa19-a11cd274f5f3",
+      "code": "INVALID_EVENT"
+    },
+    {
+      "path": "/api/events",
+      "status": 403,
+      "requestId": "1e302359-1add-4824-9238-a49d8cf97b58",
+      "code": "EVENT_ORIGIN"
+    }
+  ]
+}

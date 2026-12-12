@@ -125,3 +125,9 @@ JavaScript 계산기를 GitHub Packages에 배포하고 Docker 이미지를 GHCR
 공개 웹 계산기는 기본적으로 같은 Vercel 도메인의 Node.js Functions를 호출한다. 계산 방식에서 브라우저를 직접 선택할 수 있다. Docker 및 Cloud Run용 배포 설정을 별도로 유지한다.
 
 [Production 계산기](https://oss-github-flow-practice.vercel.app/) · [공개 헬스체크](https://oss-github-flow-practice.vercel.app/api/health) · [테스트 및 모니터링 증빙](docs/week10-multi-platform-deployment.md#최종-보완--vercel-functions)
+
+## 11주차 Feature Flags 및 점진적 배포
+
+계산 기록, 확장 연산 및 UI 실험을 사용자별로 제어한다. Vercel에서 배포된 동작을 확인하고, 격리 환경에서 1→10→50→100% Canary와 자동 롤백을 검증한다.
+
+[11주차 구현 및 제출 증빙](docs/week11-feature-flags.md) · [공개 계산기](https://oss-github-flow-practice.vercel.app/)

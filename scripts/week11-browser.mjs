@@ -31,8 +31,12 @@ try {
       document.querySelector('#flag-status')?.textContent.includes('새 계산기 UI ON'), variant);
     await page.locator('#operand-a').fill('8');
     await page.locator('#operand-b').fill('2');
+    const completion = (type) => page.waitForResponse((response) => new URL(response.url()).pathname === '/api/events' &&
+      response.status() === 200 && response.request().postDataJSON()?.event_type === type);
+    const calculationEvents = Promise.all([completion('calculation_started'), completion('calculation_success')]);
     await page.getByRole('button', { name: '계산하기' }).click();
     await page.waitForFunction(() => document.querySelector('output').value === '10');
+    await calculationEvents;
     if (process.env.WEEK11_SCREENSHOT_DIR) {
       await page.screenshot({ path: join(process.env.WEEK11_SCREENSHOT_DIR, 'variant-' + variant + '.png'), fullPage: true });
     }
