@@ -1,0 +1,47 @@
+name: Week 9 Dependabot auto-merge
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, reopened, synchronize, ready_for_review]
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    if: >-
+      github.repository == 'Kezluno2621/oss-github-flow-practice' &&
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      # This job uses only verified metadata and never checks out the PR.
+      - name: Read Dependabot metadata
+        id: metadata
+        uses: dependabot/fetch-metadata@d7267f607e9d3fb96fc2fbe83e0af444713e90b7
+      - name: Verify branch rules and enable squash auto-merge
+        if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-minor'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          rules=$(gh api -X GET "repos/$GITHUB_REPOSITORY/rules/branches/main")
+          jq -e '
+            [ .[] | select(.type == "required_status_checks"
+              and .parameters.strict_required_status_checks_policy)
+              | .parameters.required_status_checks[]
+              | select(.integration_id == 15368) | .context ] as $checks
+            | ([
+                "Week 9 npm tests", "Week 9 npm audit",
+                "Test (ubuntu-latest, Python 3.11)", "Test (ubuntu-latest, Python 3.12)",
+                "Test (windows-latest, Python 3.11)", "Test (windows-latest, Python 3.12)"
+              ] - $checks | length) == 0
+          ' <<< "$rules"
+          gh pr merge "$PR_URL" --auto --squash --match-head-commit "$HEAD_SHA"

@@ -107,4 +107,9 @@ GitHub Rulesets 기능을 활용하여 `main` 브랜치 보호 규칙을 구성�
 - 협업 문서 작성 및 브랜치 보호 규칙 구성
 
 GitHub Flow의
-  
+
+## 9주차 실습
+
+JavaScript 계산기를 GitHub Packages에 배포하고 Docker 이미지를 GHCR에 등록합니다. Dependabot으로 의존성 업데이트를 관리하고 npm audit 결과를 Actions Artifact로 보관합니다.
+
+[9주차 설정 및 제출 증빙](docs/week9-packages-security.md)

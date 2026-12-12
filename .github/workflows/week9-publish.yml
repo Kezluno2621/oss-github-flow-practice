@@ -1,0 +1,98 @@
+name: Week 9 publish packages
+
+on:
+  push:
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: week9-package-publish
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify release
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - id: release
+        name: Match the stable tag to the package version
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ && "$GITHUB_REF_NAME" == "v$version" ]]
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: npm ci --no-audit
+      - run: npm test
+
+  npm:
+    name: Publish and verify npm
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: https://npm.pkg.github.com
+      - name: Publish and read back the exact version
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          npm publish --ignore-scripts
+          package=$(node -p 'require("./package.json").name')
+          published=$(npm view "$package@$VERSION" version --registry=https://npm.pkg.github.com)
+          test "$published" = "$VERSION"
+          printf 'Verified npm: `%s@%s`\n' "$package" "$published" >> "$GITHUB_STEP_SUMMARY"
+
+  container:
+    name: Build, push and verify GHCR
+    needs: [verify, npm]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build, smoke test, push and pull the image
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          expected='{"add":10,"subtract":6,"divide":4}'
+          docker build --label "org.opencontainers.image.version=$VERSION" -t "$image:$VERSION" .
+          test "$(docker run --rm "$image:$VERSION")" = "$expected"
+
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image:$VERSION"
+          docker tag "$image:$VERSION" "$image:latest"
+          docker push "$image:latest"
+          docker image rm "$image:$VERSION" "$image:latest"
+
+          docker pull "$image:$VERSION"
+          docker pull "$image:latest"
+          version_id=$(docker image inspect --format '{{.Id}}' "$image:$VERSION")
+          latest_id=$(docker image inspect --format '{{.Id}}' "$image:latest")
+          test "$version_id" = "$latest_id"
+          output=$(docker run --rm "$image:$VERSION")
+          test "$output" = "$expected"
+          digest=$(docker image inspect --format '{{index .RepoDigests 0}}' "$image:$VERSION")
+          printf 'GHCR: `%s:%s` and `%s:latest`\n\nDigest: `%s`\n\nOutput: `%s`\n' \
+            "$image" "$VERSION" "$image" "$digest" "$output" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,23 @@
+{
+  "name": "@kezluno2621/oss-github-flow-practice",
+  "version": "1.0.0",
+  "description": "JavaScript calculator for the OSS GitHub Flow practice",
+  "main": "./js/calculator.js",
+  "files": [
+    "js/calculator.js"
+  ],
+  "scripts": {
+    "test": "node --test js/calculator.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kezluno2621/oss-github-flow-practice.git"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
