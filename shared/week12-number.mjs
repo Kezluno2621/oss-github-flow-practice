@@ -8,3 +8,9 @@ export function percentage(value, percent) {
   if (!Number.isFinite(result)) throw new RangeError('Result is outside the supported range.');
   return result || 0;
 }
+
+export function squareRoot(value) {
+  if (!Number.isFinite(value)) throw new TypeError('Expected finite numbers.');
+  if (value < 0) throw new RangeError('Square root requires a non-negative number.');
+  return Math.sqrt(value) || 0;
+}
