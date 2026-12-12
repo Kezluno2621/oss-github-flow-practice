@@ -17,11 +17,13 @@ try {
     const id = Array.from({length: 30}, (_, i) => syntheticUser(i)).find(user => experimentVariant(user) === variant);
     await page.addInitScript((user) => localStorage.setItem('oss-week11-user', user), id);
     const accepted = [];
+    const acceptedWeek11 = (response) => new URL(response.url()).pathname === '/api/events' &&
+      response.status() === 200 && !response.request().headers()['x-experiment-id'];
     page.on('response', (response) => {
-      if (new URL(response.url()).pathname !== '/api/events' || response.status() !== 200) return;
+      if (!acceptedWeek11(response)) return;
       accepted.push(response.request().postDataJSON()?.event_type);
     });
-    const exposureResponse = page.waitForResponse((response) => new URL(response.url()).pathname === '/api/events' && response.status() === 200 && response.request().postDataJSON()?.event_type === 'experiment_exposure');
+    const exposureResponse = page.waitForResponse((response) => acceptedWeek11(response) && response.request().postDataJSON()?.event_type === 'experiment_exposure');
     await page.goto(url);
     await page.waitForFunction((value) => document.querySelector('#variant')?.textContent === value &&
       document.querySelector('#flag-status')?.textContent.includes('새 계산기 UI ON'), variant);
@@ -31,8 +33,7 @@ try {
       document.querySelector('#flag-status')?.textContent.includes('새 계산기 UI ON'), variant);
     await page.locator('#operand-a').fill('8');
     await page.locator('#operand-b').fill('2');
-    const completion = (type) => page.waitForResponse((response) => new URL(response.url()).pathname === '/api/events' &&
-      response.status() === 200 && response.request().postDataJSON()?.event_type === type);
+    const completion = (type) => page.waitForResponse((response) => acceptedWeek11(response) && response.request().postDataJSON()?.event_type === type);
     const calculationEvents = Promise.all([completion('calculation_started'), completion('calculation_success')]);
     await page.getByRole('button', { name: '계산하기' }).click();
     await page.waitForFunction(() => document.querySelector('output').value === '10');

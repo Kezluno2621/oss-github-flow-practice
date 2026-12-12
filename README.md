@@ -145,3 +145,8 @@ npm run test:e2e
 ```
 
 [12주차 테스트 및 제출 증빙](docs/week12-shift-left-testing.md)
+
+## OSS 13주차 — Lean Startup 실험 운영
+
+- [실습 문서](docs/week13-lean-startup-experiment.md)
+- [사전등록과 실험 결과](docs/experiments/week13/report.md)
