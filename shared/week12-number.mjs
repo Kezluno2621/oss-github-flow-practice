@@ -10,7 +10,7 @@ export function percentage(value, percent) {
 }
 
 export function squareRoot(value) {
-  if (!Number.isFinite(value)) throw new TypeError('Expected finite numbers.');
+  requireFinite(value);
   if (value < 0) throw new RangeError('Square root requires a non-negative number.');
   return Math.sqrt(value) || 0;
 }
