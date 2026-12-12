@@ -78,6 +78,19 @@
       <ol></ol>
       <button id="clear-history" type="button">기록 지우기</button>
     </section>
+    <section id="lean-experiment" class="history" aria-label="13주차 결과 사용 실험" hidden>
+      <p>13주차 실험 · Variant <strong id="lean-variant"></strong></p>
+      <button id="lean-copy" type="button" hidden>결과 복사</button>
+      <form id="lean-rating" hidden>
+        <label for="lean-score">계산 흐름 만족도</label>
+        <select id="lean-score" name="rating">
+          <option value="1">1점</option><option value="2">2점</option><option value="3" selected>3점</option>
+          <option value="4">4점</option><option value="5">5점</option>
+        </select>
+        <button type="submit">평가 보내기</button>
+      </form>
+      <p id="lean-status" aria-live="polite"></p>
+    </section>
   </main>
   <script type="module" src="./app.mjs"></script>
 </body>

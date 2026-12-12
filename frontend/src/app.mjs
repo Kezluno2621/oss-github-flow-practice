@@ -2,6 +2,7 @@ import calculator from './calculator.mjs';
 import { apiBase } from './config.mjs';
 import { OPERATIONS, UNARY_OPERATIONS } from './week11.mjs';
 import { flagHeaders, record, track } from './week11-ui.mjs';
+import { startLean, resetLean } from './week13-ui.mjs';
 
 const form = document.querySelector('#calculator');
 const output = document.querySelector('#result');
@@ -22,6 +23,7 @@ function showMode() {
 }
 
 modeSelect.addEventListener('change', () => {
+  resetLean();
   error.hidden = true;
   output.value = '—';
   showMode();
@@ -47,7 +49,11 @@ form.addEventListener('submit', async (event) => {
   const advanced = OPERATIONS.has(operation);
   const feature = advanced ? 'FF_ADVANCED_OPERATIONS' : undefined;
   track('calculation_started', 'started', feature);
-  const fail = () => track('calculation_error', 'error', feature);
+  const finishLean = startLean();
+  const fail = () => {
+    track('calculation_error', 'error', feature);
+    finishLean();
+  };
   const a = aInput.valueAsNumber;
   const b = UNARY_OPERATIONS.has(operation) ? 0 : bInput.valueAsNumber;
   const badInput = !Number.isFinite(a) ? aInput : !Number.isFinite(b) ? bInput : null;
@@ -98,6 +104,7 @@ form.addEventListener('submit', async (event) => {
       error.hidden = false;
     } else {
       output.value = String(result);
+      finishLean(output.value);
       record(operation, result);
       track('calculation_success', 'success', feature);
       if (advanced) track('feature_used', 'used', feature);

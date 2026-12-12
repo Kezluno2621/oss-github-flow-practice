@@ -1,0 +1,12 @@
+exit=0
+
+> @kezluno2621/oss-github-flow-practice@1.0.1 test:unit
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath tests/unit/week13-copy.test.mjs
+
+(node:14920) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Test Suites: 1 passed, 1 total
+Tests:       1 passed, 1 total
+Snapshots:   0 total
+Time:        0.157 s, estimated 1 s
+Ran all test suites within paths "tests/unit/week13-copy.test.mjs".

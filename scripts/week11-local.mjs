@@ -6,11 +6,13 @@ import health from '../api/health.mjs';
 import flags from '../api/flags.mjs';
 import events from '../api/events.mjs';
 import calculate from '../api/calculate.mjs';
+import lean from '../api/lean.mjs';
 
-const api = new Map([['/api/health', health], ['/api/flags', flags], ['/api/events', events], ['/api/calculate', calculate]]);
+const api = new Map([['/api/lean', lean], ['/api/health', health], ['/api/flags', flags], ['/api/events', events], ['/api/calculate', calculate]]);
 const assets = new Map([
   ['/','index.html'], ['/index.html','index.html'], ['/styles.css','styles.css'], ['/app.mjs','app.mjs'],
   ['/config.mjs','config.mjs'], ['/calculator.mjs','calculator.mjs'],
+  ['/week13-ui.mjs','week13-ui.mjs'], ['/week13.mjs','week13.mjs'],
   ['/week11-ui.mjs','week11-ui.mjs'], ['/week11.mjs','week11.mjs'],
   ['/week12-number.mjs','week12-number.mjs'], ['/week12-history.mjs','week12-history.mjs'],
 ]);

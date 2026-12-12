@@ -10,6 +10,7 @@ export default {
     'server/calculate.js',
     'server/index.js',
     'server/vercel-api.mjs',
+    'server/week13-lean.mjs',
     'server/week11-{api,events,flags}.mjs',
     'shared/*.mjs',
     'api/*.mjs',

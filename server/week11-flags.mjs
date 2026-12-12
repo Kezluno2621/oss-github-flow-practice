@@ -21,23 +21,26 @@ function groupsFor(env, id) {
   }
 }
 
+export function flagEnabled(key, id, env, fallback) {
+  const rawEnvironment = env.VERCEL_ENV ?? env.FF_ENV ?? 'development';
+  const setting = env[key] ?? 'true';
+  const raw = env[key + '_PERCENT'] ?? String(fallback);
+  if (!environments.has(rawEnvironment) || !anonymousId(id) || setting !== 'true' || !/^(100|[1-9]?\d)$/.test(raw)) return false;
+  const groups = groupsFor(env, id);
+  const entries = (env[key + '_TARGETS'] ?? '').split(',').map((target) => target.trim()).filter(Boolean);
+  const targeted = entries.every((target) => anonymousId(target) || /^group:[a-z0-9_-]{1,32}$/.test(target))
+    && entries.some((target) => target === id || groups.includes(target));
+  return targeted || inRollout(key, id, Number(raw));
+}
+
 export function evaluate(id, env = process.env, advancedDefault) {
   const rawEnvironment = env.VERCEL_ENV ?? env.FF_ENV ?? 'development';
   const environment = environments.has(rawEnvironment) ? rawEnvironment : 'development';
   const recognized = environments.has(rawEnvironment);
-  const groups = groupsFor(env, id);
   const flags = Object.fromEntries(FLAGS.map((key, index) => {
-    const setting = env[key] ?? 'true';
     const fallback = key === 'FF_ADVANCED_OPERATIONS' && advancedDefault !== undefined
       ? advancedDefault : presets[environment][index];
-    const raw = env[key + '_PERCENT'] ?? String(fallback);
-    if (!recognized || !anonymousId(id) || setting !== 'true' || !/^(100|[1-9]?\d)$/.test(raw)) {
-      return [key, false];
-    }
-    const entries = (env[key + '_TARGETS'] ?? '').split(',').map((target) => target.trim()).filter(Boolean);
-    const targeted = entries.every((target) => anonymousId(target) || /^group:[a-z0-9_-]{1,32}$/.test(target))
-      && entries.some((target) => target === id || groups.includes(target));
-    return [key, targeted || inRollout(key, id, Number(raw))];
+    return [key, recognized && flagEnabled(key, id, env, fallback)];
   }));
   const enrolled = flags.FF_NEW_CALCULATOR_UI;
   return { environment, flags, experiment_id: EXPERIMENT, enrolled, variant: enrolled ? experimentVariant(id) : 'A' };
