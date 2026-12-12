@@ -1,6 +1,69 @@
 # 10주차 멀티 플랫폼 배포 자동화
 
-## 목표와 아키텍처
+## 최종 보완 · Vercel Functions
+
+### 배포 구조
+
+기존 Vercel Hobby 프로젝트가 정적 프런트엔드와 Node.js Functions를 같은 Production 도메인에 배포한다. Vercel 설정에서 Root Directory가 저장소 루트인 것을 확인했다. 루트의 `vercel.json`은 `npm --prefix frontend run build`와 출력 경로 `frontend/dist`를 지정하며, Vercel은 루트 `api/`의 핸들러를 배포한다.
+
+```mermaid
+flowchart LR
+    G["GitHub PR / main"] --> V["기존 Vercel Git Integration"]
+    V --> W["정적 웹 계산기"]
+    V --> F["Node.js Vercel Functions"]
+    W -->|"동일 도메인 POST /api/calculate"| F
+    C["공용 js/calculator.js"] --> W
+    C --> D["공용 server/calculate.js"]
+    D --> F
+    D --> H["Docker API / GHCR"]
+    A["GitHub Actions 공개 검사"] --> W
+    A --> F
+    F --> O["Vercel Runtime Logs / Observability"]
+```
+
+서버리스 모드가 기본이며, 사용자가 계산 방식에서 브라우저를 선택하면 로컬 모듈로 계산한다. API 모드에서 요청이 실패하면 오류와 빈 결과를 표시한다. 기존 Docker/Cloud Run용 API 및 외부 API 환경 변수 지원은 유지한다. 현재 Production에서는 외부 API 변수 없이 동일 도메인으로 서버리스 함수를 호출한다. Cloud Run은 비용 승인과 Google Cloud 프로젝트 설정이 없어 배포하지 않았으며, 같은 Vercel Hobby 프로젝트의 Functions로 실제 서버리스 배포와 헬스체크 및 모니터링을 검증했다.
+
+### 공개 URL과 실행 결과
+
+| 대상 | URL | 2026-12-12 검증 |
+|---|---|---|
+| Production 프런트엔드 | [공개 계산기](https://oss-github-flow-practice.vercel.app/) | 비로그인 HTTP 200 |
+| Preview | [보완 PR Preview](https://oss-github-flow-practice-git-week10-vercel-serverless-kezluno.vercel.app/) | Ready, 로그인된 세션에서 서버리스 모드 `8 × 2 = 16` 확인 |
+| 헬스체크 | [GET /api/health](https://oss-github-flow-practice.vercel.app/api/health) | HTTP 200, `{"status":"ok"}` |
+| 버전 | [GET /api/version](https://oss-github-flow-practice.vercel.app/api/version) | HTTP 200, `1.0.1` 및 배포 커밋 SHA |
+| 계산 | [POST /api/calculate](https://oss-github-flow-practice.vercel.app/api/calculate) | 사칙연산 200, 잘못된 피연산자 400, 0으로 나누기 422 |
+
+Chrome DevTools의 Network 이벤트에서 공개 계산기가 동일 도메인의 `POST /api/calculate`를 호출하는 것을 확인했다. `8`과 `2`의 덧셈·뺄셈·곱셈·나눗셈 응답은 각각 `10`, `6`, `16`, `4`였다. 통제된 503 응답을 브라우저에 주입해 오류 표시와 브라우저 모드의 명시적 전환도 검증했다.
+
+- [보완 PR #17](https://github.com/Kezluno2621/oss-github-flow-practice/pull/17) · [Vercel Preview Ready](https://github.com/Kezluno2621/oss-github-flow-practice/pull/17#issuecomment-7652117910) · [Vercel Production 배포](https://vercel.com/kezluno/oss-github-flow-practice/CfseTeP8PeRgZpwT4nErtmSTYerx)
+- 로컬 Python 9개, npm 5개, Docker API 7개, 서버리스 함수 5개 테스트 및 프런트엔드 빌드 통과. [PR 서버리스 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48978136344) · [PR 기존 CI 및 컨테이너 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48978136374)
+- [함수 구현 커밋](https://github.com/Kezluno2621/oss-github-flow-practice/commit/0d4704c) · [헬스체크 워크플로우 커밋](https://github.com/Kezluno2621/oss-github-flow-practice/commit/35f9948) · [Production 병합 커밋](https://github.com/Kezluno2621/oss-github-flow-practice/commit/b4a5481)
+- 기존 Docker 빌드·푸시 전략과 SHA 태그를 유지했다. 보완 병합 후 [GHCR 빌드·스모크 테스트·푸시](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48978203518)가 다시 성공했다. 기존 공개 GHCR 이미지 및 로컬 실행 세부 증빙은 아래 실행 증빙 항목에 있다.
+
+### Runtime Logs 및 Hobby Observability
+
+정상·오류 요청을 직접 실행하고, 응답의 `X-Request-Id`와 Vercel Runtime Logs의 JSON을 대조했다. 로그에는 경로, 메서드, HTTP 상태, 함수 처리 시간, 오류 코드와 서버가 생성한 요청 ID를 남긴다. 애플리케이션 로그에는 피연산자, 본문, 쿼리, 인증 헤더를 기록하지 않는다.
+
+| Production 요청 | 상태 및 코드 | Runtime Logs에 표시된 요청 ID |
+|---|---|---|
+| `GET /api/health` | 200 | `cf630c11-e2ab-45fc-8725-f5a0e12c0527` |
+| `POST /api/calculate` 정상 | 200 | `5dbf4ce1-deae-44f1-ad90-1c34503372e9` |
+| `POST /api/calculate` 잘못된 피연산자 | 400 · `INVALID_OPERANDS` | `892254fd-87fe-40c8-9bea-a7db4fe63e52` |
+| `POST /api/calculate` 0으로 나누기 | 422 · `DIVIDE_BY_ZERO` | `4ca5eed3-7a8d-462c-89ee-1ee44030dd4c` |
+
+2026-12-12 22:11경(한국 시간) Hobby 프로젝트의 **Observability → Functions → Production → Last 12 hours**에서 호출 20회, 플랫폼 Error Rate 0%, Timeout 0%, P75 TTFB 211ms를 확인했다. `/api/calculate`는 호출 16회, P75 Duration 190ms였다. `/api/health`와 `/api/version`은 각각 2회, P75 Duration 50ms였다. 이 수치는 당시 화면의 집계이며, 의도적으로 발생시킨 400·422는 4XX 분류와 Runtime Logs에서 확인했다. [Runtime Logs](https://vercel.com/kezluno/oss-github-flow-practice/logs) · [Functions Observability](https://vercel.com/kezluno/oss-github-flow-practice/observability/vercel-functions)
+
+Hobby Runtime Logs 보존 기간은 1시간이다. 대시보드는 Observability Plus의 맞춤 알림·쿼리와 장기 보존에 업그레이드가 필요함을 표시했다. 유료 알림, Log Drains 또는 결제 설정을 활성화하지 않았다. [Runtime Logs 제한](https://vercel.com/docs/logs/runtime) · [Hobby 요금제](https://vercel.com/docs/plans/hobby) · [Observability Insights](https://vercel.com/docs/observability/insights)
+
+### 공개 자동 검사 및 롤백
+
+GitHub Actions는 `main` 푸시, 매일 오전 9시(한국 시간) 예약, 수동 요청에서 공개 프런트엔드와 API를 검사한다. 푸시 실행에서는 배포된 SHA를 확인하며 최대 24회 시도한다. 예약·수동 실행은 최대 5회 시도한다. 요청별 타임아웃은 8초, 재시도 간격은 10초다. 최종 실패는 작업 실패와 실행 요약에 남는다. 자동·수동 실측은 성공했으며 첫 예약 실행은 검증 시점에 도래하지 않았다. [main 자동 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48978203401) · [수동 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48978273979)
+
+장애 시 Vercel 프로젝트의 **Instant Rollback**에서 이전 정상 Production 배포를 복원할 수 있다. 이후 잘못된 변경을 Git에서 되돌려 `main`과 Production을 다시 맞추고 공개 검사를 수동 실행한다. 컨테이너 배포는 마지막 정상 GHCR 다이제스트를 사용한다. [Vercel 노드 런타임](https://vercel.com/docs/functions/runtimes/node-js) · [Vercel Instant Rollback](https://vercel.com/docs/deployments/instant-rollback)
+
+## 기존 10주차 구현 및 Cloud Run 선택 배포
+
+### 목표와 아키텍처
 
 하나의 JavaScript 계산기 모듈을 Vercel 웹 계산기와 Cloud Run용 HTTP API에서 사용한다. PR은 테스트와 API 이미지 스모크 테스트를 수행한다. `main`은 같은 테스트를 통과한 뒤 GHCR에 이미지를 게시한다. Cloud Run 단계는 클라우드 담당자가 리소스와 권한을 준비하고 명시적으로 활성화했을 때 진행한다.
 
@@ -24,7 +87,7 @@ flowchart LR
 
 Vercel Hobby에서 GitHub 저장소를 연결한다. Root Directory는 `frontend`, Framework Preset은 `Other`, Production Branch는 `main`으로 설정하고 **Include source files outside of the Root Directory**를 켠다. 프로젝트의 Root Directory가 저장소 기본값이면 루트의 `vercel.json`이 `frontend` 빌드를 지정한다. Root Directory를 `frontend`로 지정한 프로젝트는 `frontend/vercel.json`을 사용한다. 브랜치 변경에는 Preview, `main` 변경에는 Production을 Git Integration에서 자동으로 생성한다.
 
-`WEEK10_API_BASE_URL`을 생략한 환경은 브라우저에서 공용 모듈을 실행한다. Cloud Run 연결 후 Vercel의 Production 환경 변수에 해당 HTTPS Origin을 입력하고 재배포한다. 같은 환경의 프런트엔드 Origin을 Cloud Run의 `WEEK10_CORS_ORIGINS`와 `WEEK10_FRONTEND_ORIGIN`에 등록한다. Preview도 서버 계산을 사용할 경우 해당 Preview의 정확한 Origin을 허용 목록에 추가한다.
+최종 보완 후 `WEEK10_API_BASE_URL`을 생략한 Vercel 환경은 동일 도메인의 서버리스 API를 사용한다. Cloud Run 연결 후 Vercel의 Production 환경 변수에 해당 HTTPS Origin을 입력하고 재배포한다. 같은 환경의 프런트엔드 Origin을 Cloud Run의 `WEEK10_CORS_ORIGINS`와 `WEEK10_FRONTEND_ORIGIN`에 등록한다. Preview도 서버 계산을 사용할 경우 해당 Preview의 정확한 Origin을 허용 목록에 추가한다.
 
 교수자 접근 검증에는 Vercel의 Production 도메인을 사용한다. Preview의 접근 권한은 Vercel 프로젝트 Deployment Protection 설정에 따라 달라질 수 있다.
 
@@ -125,7 +188,7 @@ Uptime check 및 알림 정책을 만들 때는 비용 승인 후 HTTPS `/health
 - 로컬 Chrome의 1200px 브라우저 계산과 320px HTTP API 연동에서도 사칙연산 4개와 입력 오류 2개를 검증했다. 두 화면에서 가로 넘침이 없었다.
 - [최신 구현 PR 검사](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976410949)와 [main 자동 빌드·푸시](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976485742)가 통과했다. 병합 커밋은 [715e9bc](https://github.com/Kezluno2621/oss-github-flow-practice/commit/715e9bc)다.
 - [GHCR API 이미지](https://github.com/Kezluno2621/oss-github-flow-practice/pkgs/container/oss-github-flow-practice-api)는 `sha-715e9bcdfcc4e9c58a08c2ad1d42e2a8cebcd902`로 게시되었다. 다이제스트는 `sha256:92a750420a2ec5deb5cabcd394978eb1a04c0b0b99cc48550d4e8c40d6a8512e`다. 이 PC에서 해당 이미지를 pull하고 `/health`, 버전, 계산 결과 4, CORS와 422 오류 응답을 다시 확인했다.
-- [main Cloud Run 단계](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976485742)는 승인 변수 미설정으로 건너뛰었다. 공개 계산기는 현재 브라우저에서 계산한다.
+- [main Cloud Run 단계](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976485742)는 승인 변수 미설정으로 건너뛰었다. 최초 Production 배포에서는 브라우저 계산을 사용했다. 최종 보완 후 기본 동작은 위의 Vercel 서버리스 API다.
 - [구현 PR #15](https://github.com/Kezluno2621/oss-github-flow-practice/pull/15) 및 [Vercel Preview 상태](https://github.com/Kezluno2621/oss-github-flow-practice/pull/15#issuecomment-7651854695)의 Ready를 확인했다. [PR Preview URL](https://oss-github-flow-practice-git-week10-multi-platfo-28ecc0-kezluno.vercel.app)은 비로그인 요청을 Vercel 로그인으로 보냈다.
 - 로컬 Python 테스트 9개, npm 테스트 5개, API 테스트 7개 및 프런트엔드 빌드가 통과했다. [최초 PR 테스트와 컨테이너 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/48976101655)에서도 통과했다.
 - 구현 커밋은 [브라우저 계산기 및 API](https://github.com/Kezluno2621/oss-github-flow-practice/commit/5680585), [CI 및 배포 파이프라인](https://github.com/Kezluno2621/oss-github-flow-practice/commit/9d5e879)이다.
