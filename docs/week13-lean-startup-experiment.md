@@ -20,7 +20,7 @@
 
 2026-12-13 01:13:31–01:13:38 KST에 Production에서 통제 브라우저 검사 2건을 수행했다. 군별 검사 ID 1개, 시작 2건, 완료 1건, 의도한 0 나누기 실패 1건, 자동화 평점 4점 1건이다. B에서만 실제 클립보드 값 10과 복사 이벤트를 확인했다. 이벤트 API는 표본 요청을 HTTP 200으로 수락했다. 이 오류율과 평점을 사용자 지표로 해석할 수 없다.
 
-연속 데이터 누락 범위는 미확인이다. Vercel Hobby Runtime Logs의 1시간 보존으로 이 구성에서 연속 14일 수집을 보증할 수 없다. 저장소에는 통제된 검사 캡처만 있다. 14일 운영과 실사용자 표본은 미완료이며, 12월 27일 01:13 KST는 시작 측정 시각에 14일을 더한 시점이다. Vercel Runtime Logs에서 13개 캡처 이벤트 중 화면에 표시된 11개의 이벤트 ID를 대조했다. B의 결과 복사·완료·오류·평점과 A의 완료·오류·평점이 포함됐다. 완료 시간 중앙값은 A 258ms, B 228ms였다. 기존 11주차 이력 이벤트는 이 실험에 합산하지 않았다. 13주차의 계산 기록 활용률은 별도 계측하지 않아 미측정이다.
+연속 데이터 누락 범위는 미확인이다. Vercel Hobby Runtime Logs의 1시간 보존으로 이 구성에서 연속 14일 수집을 보증할 수 없다. 저장소에는 통제된 검사 캡처만 있다. 14일 운영과 실사용자 표본은 미완료였다. 최종 보완에서 연속 운영 시작을 별도로 검증했다. Vercel Runtime Logs에서 13개 캡처 이벤트 중 화면에 표시된 11개의 이벤트 ID를 대조했다. B의 결과 복사·완료·오류·평점과 A의 완료·오류·평점이 포함됐다. 완료 시간 중앙값은 A 258ms, B 228ms였다. 기존 11주차 이력 이벤트는 이 실험에 합산하지 않았다. 13주차의 계산 기록 활용률은 별도 계측하지 않아 미측정이다.
 
 [Production](https://oss-github-flow-practice.vercel.app/) · [Preview B 확인](https://oss-github-flow-practice-git-week13-lean-startup-9a1bdf-kezluno.vercel.app) · [Production 검사 원본](experiments/week13/actual-probe.json) · [Vercel Runtime Logs 공식 문서](https://vercel.com/docs/logs/runtime)
 
@@ -55,4 +55,4 @@ A는 노출 6명·시작 42건, B는 4명·39건이다. 평점 평균은 A 4.05(
 
 ## 최종 보완
 
-[실제 운영 안내](experiments/week13/live-operation.md)에서 GitHub Projects 보드, Supabase 저장 방식, 동의와 삭제, 일일·주간 리포팅, 종료 조건 및 접근성 검증을 확인할 수 있다.
+실제 운영은 2026년 12월 13일 01:57:10 KST에 시작했다. 예정 종료는 12월 27일 01:57:10 KST다. [실제 운영 안내](experiments/week13/live-operation.md)에서 GitHub Projects 보드, Supabase 저장 방식, 동의와 삭제, 일일·주간 리포팅, 종료 조건 및 접근성 검증을 확인할 수 있다.
