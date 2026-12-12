@@ -131,3 +131,17 @@ JavaScript 계산기를 GitHub Packages에 배포하고 Docker 이미지를 GHCR
 계산 기록, 확장 연산 및 UI 실험을 사용자별로 제어한다. Vercel에서 배포된 동작을 확인하고, 격리 환경에서 1→10→50→100% Canary와 자동 롤백을 검증한다.
 
 [11주차 구현 및 제출 증빙](docs/week11-feature-flags.md) · [공개 계산기](https://oss-github-flow-practice.vercel.app/)
+
+## 12주차 Shift-Left 테스트 자동화
+
+Jest의 네 가지 커버리지 지표에 각각 80% 기준을 적용하고, 신규 계산기 기능 5개를 Red–Green–Refactor로 구현했다. Chromium E2E 3개와 통제된 실패 스크린샷을 자동 검증한다.
+
+```sh
+npm ci
+npm run test:coverage
+npm --prefix frontend run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+[12주차 테스트 및 제출 증빙](docs/week12-shift-left-testing.md)
