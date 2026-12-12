@@ -116,3 +116,19 @@ output {
   border-radius: 9px;
   font: inherit;
 }
+
+[hidden] { display: none !important; }
+.flag-panel { display: grid; gap: 8px; margin-bottom: 18px; padding: 12px; border: 1px solid #d9e1fb; border-radius: 10px; }
+.flag-panel strong { color: #3744a3; }
+.flag-panel span, .flag-panel label { font-size: .82rem; }
+.flag-panel select { margin-inline-start: 5px; font: inherit; }
+.history { margin-top: 16px; padding: 12px; border: 1px solid #d9e1fb; border-radius: 10px; }
+.history h2 { margin: 0; font-size: 1rem; }
+.history ol { overflow-wrap: anywhere; }
+.history button { width: auto; min-height: 32px; font-size: .8rem; }
+main[data-variant="B"] h1 { color: #0b625a; }
+main[data-variant="B"] .operators { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+main[data-variant="B"] .operators input:checked + span { background: #d1f6e9; border-color: #19776a; color: #0a544a; }
+main[data-variant="B"] .result { background: #123c48; }
+main[data-variant="B"] button { background: #0c6660; }
+main[data-variant="B"] .result > span, main[data-variant="B"] #mode { color: #bcf4df; }

@@ -13,6 +13,17 @@
       <p class="context">OSS GitHub Flow Practice</p>
       <h1>계산기</h1>
     </header>
+      <aside class="flag-panel" aria-label="기능 설정">
+        <strong>Variant <span id="variant">A</span></strong>
+        <span id="flag-status"></span>
+        <label for="rollout-demo">롤아웃 데모 · 이 화면에만 적용
+          <select id="rollout-demo">
+            <option value="">현재 배포 설정</option>
+            <option value="1">1%</option><option value="10">10%</option>
+            <option value="50">50%</option><option value="100">100%</option>
+          </select>
+        </label>
+      </aside>
     <form id="calculator" novalidate>
       <div class="operands">
         <label for="operand-a">첫 번째 숫자
@@ -29,6 +40,8 @@
           <label><input type="radio" name="operation" value="subtract"><span><b aria-hidden="true">−</b>뺄셈</span></label>
           <label><input type="radio" name="operation" value="multiply"><span><b aria-hidden="true">×</b>곱셈</span></label>
           <label><input type="radio" name="operation" value="divide"><span><b aria-hidden="true">÷</b>나눗셈</span></label>
+          <label data-advanced hidden><input type="radio" name="operation" value="square" disabled><span><b aria-hidden="true">x²</b>제곱</span></label>
+          <label data-advanced hidden><input type="radio" name="operation" value="remainder" disabled><span><b aria-hidden="true">%</b>나머지</span></label>
         </div>
       </fieldset>
       <label class="calculation-mode" for="calculation-mode">계산 방식
@@ -44,6 +57,12 @@
       <span>결과</span>
       <output id="result" for="operand-a operand-b" aria-live="polite">—</output>
       <p id="mode"></p>
+    </section>
+    <section id="history" class="history" aria-label="계산 기록" hidden>
+      <h2>계산 기록</h2>
+      <p>아직 기록이 없어요.</p>
+      <ol></ol>
+      <button id="clear-history" type="button">기록 지우기</button>
     </section>
   </main>
   <script type="module" src="./app.mjs"></script>

@@ -1,5 +1,7 @@
 import calculator from './calculator.mjs';
 import { apiBase } from './config.mjs';
+import { OPERATIONS } from './week11.mjs';
+import { flagHeaders, record, track } from './week11-ui.mjs';
 
 const form = document.querySelector('#calculator');
 const output = document.querySelector('#result');
@@ -30,17 +32,24 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   error.hidden = true;
   const operation = new FormData(form).get('operation');
+  const advanced = OPERATIONS.has(operation);
+  const feature = advanced ? 'FF_ADVANCED_OPERATIONS' : undefined;
+  track('calculation_started', 'started', feature);
+  const fail = () => track('calculation_error', 'error', feature);
   const a = aInput.valueAsNumber;
-  const b = bInput.valueAsNumber;
+  const b = operation === 'square' ? 0 : bInput.valueAsNumber;
   const badInput = !Number.isFinite(a) ? aInput : !Number.isFinite(b) ? bInput : null;
-  if (badInput || (operation === 'divide' && b === 0)) {
+  if (badInput || (['divide', 'remainder'].includes(operation) && b === 0)) {
     output.value = '—';
     error.textContent = badInput ? '두 칸에 숫자를 입력해 주세요.' : '0으로 나눌 수 없어요.';
     error.hidden = false;
     (badInput ?? bInput).focus();
+    fail();
     return;
   }
 
+  const demo = document.querySelector('#rollout-demo');
+  demo.disabled = true;
   submit.disabled = true;
   modeSelect.disabled = true;
   try {
@@ -48,7 +57,7 @@ form.addEventListener('submit', async (event) => {
     if (modeSelect.value === 'api') {
       const response = await fetch(apiBase + '/api/calculate', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { ...(!apiBase ? flagHeaders : {}), 'Content-Type': 'application/json' },
         body: JSON.stringify({ operation, a, b }),
         signal: AbortSignal.timeout(8000),
       });
@@ -58,20 +67,26 @@ form.addEventListener('submit', async (event) => {
       }
       result = payload.result;
     } else {
-      result = calculator[operation](a, b);
+      result = (OPERATIONS.get(operation) ?? calculator[operation])(a, b);
     }
     if (!Number.isFinite(result)) {
       output.value = '—';
       error.textContent = '결과가 계산할 수 있는 범위를 벗어났어요.';
+      fail();
       error.hidden = false;
     } else {
       output.value = String(result);
+      record(operation, result);
+      track('calculation_success', 'success', feature);
+      if (advanced) track('feature_used', 'used', feature);
     }
   } catch {
     output.value = '—';
     error.textContent = 'API 계산을 완료하지 못했어요. 잠시 후 다시 시도해 주세요.';
+    fail();
     error.hidden = false;
   } finally {
+    demo.disabled = false;
     submit.disabled = false;
     modeSelect.disabled = false;
   }

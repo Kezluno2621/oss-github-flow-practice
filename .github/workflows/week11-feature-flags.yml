@@ -1,0 +1,36 @@
+name: Week 11 feature flags
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test feature flags and browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -v
+      - run: npm ci --no-audit
+      - run: npm test
+      - run: node --test server/api.test.js server/vercel-api.test.mjs server/week11.test.mjs
+      - run: npm --prefix frontend run build
+      - name: Verify the calculator in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP/week11-browser" --ignore-scripts --no-audit playwright-core@1.58.2
+          PLAYWRIGHT_ROOT="$RUNNER_TEMP/week11-browser" CHROME_PATH="$(command -v google-chrome)" node scripts/week11-browser.mjs
