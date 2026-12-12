@@ -20,10 +20,19 @@ create table if not exists lean13.state (
   purged_at timestamptz
 );
 insert into lean13.state(singleton) values(true) on conflict do nothing;
+alter table lean13.state add column if not exists enrollment_schema boolean not null default false;
+-- The first connection probe ran while the old enrollment RPC was installed.
+-- Preserve the probe and any genuine participant records.
+update lean13.state set started_at=null
+  where not enrollment_schema
+    and started_at='2026-12-13T01:51:10.748979+09:00'::timestamptz
+    and not exists(select 1 from lean13.events where source='actual_participant');
+update lean13.state set enrollment_schema=true where not enrollment_schema;
 
 create or replace function public.lean13_consent(p_id uuid, p_action text)
 returns boolean language plpgsql security definer set search_path = '' as $$
 begin
+  if p_action = 'supported' then return true; end if;
   if p_action in ('grant','resume','status','open') and not exists(
     select 1 from lean13.state where started_at is not null and now() < started_at + interval '14 days'
   ) then return false; end if;

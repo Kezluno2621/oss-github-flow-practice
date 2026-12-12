@@ -18,6 +18,7 @@ function fixture(){
   const users=new Set(),events=new Map();
   return {users,events,
     async consent(id,action){
+      if(action==='supported')return true;
       if(action==='grant')users.add(id);
       if(['withdraw','delete'].includes(action))users.delete(id);
       if(action==='delete')for(const [key,event] of events)if(event.anonymous_user_id===id)events.delete(key);
