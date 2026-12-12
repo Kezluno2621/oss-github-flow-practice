@@ -1,0 +1,70 @@
+name: Week 10 API container
+
+on:
+  workflow_call:
+    inputs:
+      publish:
+        type: boolean
+        default: false
+    outputs:
+      image:
+        value: ${{ jobs.docker.outputs.image }}
+      digest:
+        value: ${{ jobs.docker.outputs.digest }}
+
+jobs:
+  docker:
+    name: Build and smoke test
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.push.outputs.image }}
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build Linux AMD64 container
+        run: |
+          docker build --platform linux/amd64 --provenance=false --file server/Dockerfile \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" --tag week10-api:ci .
+      - name: Run container and verify endpoints
+        run: |
+          docker run --detach --name week10-api --publish 127.0.0.1:8080:8080 \
+            --env CORS_ORIGINS=http://127.0.0.1:4173 week10-api:ci
+          SMOKE_CORS_ORIGIN=http://127.0.0.1:4173 node server/smoke.mjs http://127.0.0.1:8080
+      - name: Print logs and clean up
+        if: always()
+        run: |
+          if docker inspect week10-api >/dev/null 2>&1; then
+            docker logs week10-api
+            docker rm --force week10-api
+          fi
+      - name: Publish SHA tag and verify the registry digest
+        id: push
+        if: inputs.publish && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}-api"
+          ref="$image:sha-$GITHUB_SHA"
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if probe=$(docker buildx imagetools inspect "$ref" 2>&1); then
+            echo "Reusing existing SHA tag"
+          elif [[ "$probe" == *"not found"* || "$probe" == *"manifest unknown"* ]]; then
+            docker tag week10-api:ci "$ref"
+            docker push "$ref"
+          else
+            printf '%s\n' "$probe" >&2
+            exit 1
+          fi
+          docker pull "$ref"
+          revision=$(docker inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$ref")
+          test "$revision" = "$GITHUB_SHA"
+          digest_ref=$(docker inspect --format '{{index .RepoDigests 0}}' "$ref")
+          digest=${digest_ref##*@}
+          [[ "$digest" =~ ^sha256:[[:xdigit:]]{64}$ ]]
+          printf 'image=%s\ndigest=%s\n' "$image" "$digest" >> "$GITHUB_OUTPUT"
+          printf 'Published `%s` as `%s`\n' "$ref" "$digest_ref" >> "$GITHUB_STEP_SUMMARY"
