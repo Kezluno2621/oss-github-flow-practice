@@ -1,0 +1,120 @@
+{
+  "status": "MEASURING",
+  "startedAt": "2026-12-12T16:57:10.24221+00:00",
+  "scheduledEnd": "2026-12-26T16:57:10.242Z",
+  "capturedAt": "2026-12-12T16:57:11.607085+00:00",
+  "elapsedDays": 0,
+  "participants": {
+    "source": "actual_participant",
+    "uniqueEvents": 0,
+    "duplicateEvents": 0,
+    "variants": {
+      "A": {
+        "exposed": 0,
+        "started": 0,
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": null,
+        "errorRate": null,
+        "medianCompletedMs": null,
+        "completedUsers": 0,
+        "copyUsers": 0,
+        "copyRate": null,
+        "ratingCount": 0,
+        "meanSatisfaction": null,
+        "historyUsers": 0,
+        "historyRate": null
+      },
+      "B": {
+        "exposed": 0,
+        "started": 0,
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": null,
+        "errorRate": null,
+        "medianCompletedMs": null,
+        "completedUsers": 0,
+        "copyUsers": 0,
+        "copyRate": null,
+        "ratingCount": 0,
+        "meanSatisfaction": null,
+        "historyUsers": 0,
+        "historyRate": null
+      }
+    }
+  },
+  "monitoring": {
+    "source": "controlled_probe",
+    "uniqueEvents": 1,
+    "duplicateEvents": 0,
+    "variants": {
+      "A": {
+        "exposed": 1,
+        "started": 0,
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": null,
+        "errorRate": null,
+        "medianCompletedMs": null,
+        "completedUsers": 0,
+        "copyUsers": 0,
+        "copyRate": null,
+        "ratingCount": 0,
+        "meanSatisfaction": null,
+        "historyUsers": 0,
+        "historyRate": null
+      },
+      "B": {
+        "exposed": 0,
+        "started": 0,
+        "completed": 0,
+        "failed": 0,
+        "incomplete": 0,
+        "ambiguous": 0,
+        "orphaned": 0,
+        "completionRate": null,
+        "errorRate": null,
+        "medianCompletedMs": null,
+        "completedUsers": 0,
+        "copyUsers": 0,
+        "copyRate": null,
+        "ratingCount": 0,
+        "meanSatisfaction": null,
+        "historyUsers": 0,
+        "historyRate": null
+      }
+    }
+  },
+  "observedDays": [
+    {
+      "day": 1,
+      "events": 0,
+      "probes": 1
+    }
+  ],
+  "coverage": {
+    "gaps": [],
+    "overflow": false,
+    "expiredData": false,
+    "reconciled": true,
+    "verifiedThroughEnd": false
+  },
+  "eligibility": {
+    "samples": false,
+    "coverage": false
+  },
+  "goals": null,
+  "proposedDecision": null,
+  "storageVerified": true,
+  "enrollmentOpen": true,
+  "flagActive": true
+}

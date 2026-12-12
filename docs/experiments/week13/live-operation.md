@@ -53,3 +53,24 @@ Supabase Free에서 전용 프로젝트를 만든다. PostgreSQL 데이터는 60
 Chromium에서 접근 가능한 이름, 삭제 버튼 다음 Tab 이동, Enter·Space 실행, 클립보드 성공, 권한 실패 안내, `aria-live`, 접근성 트리, 320px 모바일과 200% CSS 확대, axe WCAG A·AA 검사를 검증했다. 자동 검사와 실제 화면 낭독기 검증은 별개이며 실제 낭독기 청취는 미검증이다.
 
 로컬 PostgreSQL 17에서 스키마, 검증에 의한 시작, 저장·조회·중복 제거, 충돌 거부, 철회 후 수집 거부, 삭제, 익명 DB 권한 제한을 검증했다. 이 검사는 배포한 Supabase API 검증과 구분한다. [PostgreSQL 통합 검증 SQL](../../../db/week13-smoke.sql)
+
+## 2026-12-13 KST 운영 개시 증빙
+
+| 항목 | 확인 결과 |
+| --- | --- |
+| 기존 출시 통제 검사 | 2026-12-13 01:13:31 KST |
+| 저장소 연결용 통제 검사 | 2026-12-13 01:51:10 KST. 저장·재조회는 성공했으나 동의 창이 닫혀 있어 운영 시작에서 제외 |
+| 유효한 실제 운영 시작 | **2026-12-13 01:57:10 KST** |
+| 예정 종료 | **2026-12-27 01:57:10 KST** |
+| 현재 상태 | MEASURING, 경과 0일, 첫 관측 창 Day 1 |
+| 표본 | A와 B 각각 실제 노출 0명, 시작 0건, 완료 0건 |
+| 탐색 지표 | 기록 활용률과 복사율은 성공한 참여 작업이 0건이므로 미산출 |
+| 운영 검증 | 최신 Supabase SQL 적용, 통제 이벤트 쓰기, 동일 ID 재시도 중복 제거, 재조회, 플래그 활성, 참여 창 열림 확인 |
+| 공개 브라우저 | 동의 및 거부 선택 노출, 거부 후 미참여 표시, Vercel 계산 결과 10 확인 |
+| 최종 판단 | 표본과 기간 부족으로 보류. 잠정 Persevere 유지 |
+
+초기 일일·주간 Artifact에는 동의 창 확인 이전의 시각이 남아 있다. 초기 연결 확인 기록이며 운영 계산에서 제외한다. 새 검사 결과는 집계 전용 JSON으로 보존했다. 첫 예약 실행과 실제 화면 낭독기 청취는 아직 관측하지 않았다.
+
+[확정 시작 시점 집계](live-start-status.json) · [일일 수동 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/49000671749) · [일일 Artifact](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/49000671749/artifacts/16627363177) · [운영 개시 이후 주간 수동 실행](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/49000715546) · [주간 Artifact](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/49000715546/artifacts/16627484002) · [#26 자동 댓글](https://github.com/Kezluno2621/oss-github-flow-practice/issues/26#issuecomment-7656021256)
+
+[구현 PR #31](https://github.com/Kezluno2621/oss-github-flow-practice/pull/31) · [시작 검증 PR #32](https://github.com/Kezluno2621/oss-github-flow-practice/pull/32) · [검증한 Production 배포 커밋](https://github.com/Kezluno2621/oss-github-flow-practice/commit/ba248378b33bf760945b2772772015f94697a9c7) · [Production](https://oss-github-flow-practice.vercel.app/) · [Preview](https://oss-github-flow-practice-git-week13-final-completion-kezluno.vercel.app/)

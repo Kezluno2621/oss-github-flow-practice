@@ -42,7 +42,7 @@ try{
 if(state.status==='READY_FOR_DECISION'){
   const decision=await readFile('docs/experiments/week13/final-decision.json','utf8')
     .then(JSON.parse).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
-  if(decision?.experiment_id==='calculator-lean-v1'&&decision.started_at===state.startedAt&&
+  if(decision?.experiment_id==='calculator-lean-v1'&&Date.parse(decision.started_at)===Date.parse(state.startedAt)&&
     ['Pivot','Persevere'].includes(decision.decision)&&decision.review_pr&&
     Date.parse(decision.reviewed_at)>=Date.parse(state.scheduledEnd)){
     state={...state,status:'COMPLETED',humanDecision:decision};
