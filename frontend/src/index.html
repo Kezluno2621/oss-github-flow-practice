@@ -31,6 +31,12 @@
           <label><input type="radio" name="operation" value="divide"><span><b aria-hidden="true">÷</b>나눗셈</span></label>
         </div>
       </fieldset>
+      <label class="calculation-mode" for="calculation-mode">계산 방식
+        <select id="calculation-mode">
+          <option value="api">서버리스 API</option>
+          <option value="browser">브라우저</option>
+        </select>
+      </label>
       <button type="submit">계산하기 <span aria-hidden="true">→</span></button>
       <p class="error" id="error" role="alert" hidden></p>
     </form>

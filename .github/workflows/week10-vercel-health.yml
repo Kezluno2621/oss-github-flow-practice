@@ -1,0 +1,63 @@
+name: Week 10 Vercel API and health
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'api/**'
+      - 'frontend/**'
+      - 'server/calculate.js'
+      - 'server/vercel-api*.mjs'
+      - 'js/calculator.js'
+      - 'package.json'
+      - 'vercel.json'
+      - 'scripts/check-vercel.mjs'
+      - '.github/workflows/week10-vercel-health.yml'
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  functions:
+    name: Test Vercel functions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - run: node --test server/vercel-api.test.mjs
+      - run: npm --prefix frontend run build
+
+  production:
+    name: Check public Vercel Production
+    if: github.repository == 'Kezluno2621/oss-github-flow-practice' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: functions
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: week10-vercel-production-health
+      cancel-in-progress: ${{ github.event_name == 'push' }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+      - name: Check web, health, version and calculations
+        env:
+          EXPECTED_COMMIT: ${{ github.event_name == 'push' && github.sha || '' }}
+          SMOKE_ATTEMPTS: ${{ github.event_name == 'push' && '24' || '5' }}
+        run: node scripts/check-vercel.mjs https://oss-github-flow-practice.vercel.app
+      - name: Record overall result
+        if: always()
+        run: |
+          printf '\nJob result: **%s**\n' '${{ job.status }}' >> "$GITHUB_STEP_SUMMARY"
