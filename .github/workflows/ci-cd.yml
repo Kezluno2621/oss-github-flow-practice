@@ -55,7 +55,7 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Download build artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: calculator-build
           path: dist
@@ -80,7 +80,7 @@ jobs:
 
     steps:
       - name: Download tested artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: calculator-build
           path: dist
