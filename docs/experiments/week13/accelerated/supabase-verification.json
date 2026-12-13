@@ -1,0 +1,12 @@
+{
+  "verified_on_kst": "2026-12-13",
+  "verification": "Supabase SQL Editor import transaction followed by a separate read-only query",
+  "source": "llm_simulation",
+  "schema": "lean13_simulation",
+  "events": 316,
+  "virtual_days": 14,
+  "personas": 10,
+  "simulation_rows_in_live_table": 0,
+  "live_window_unchanged": true,
+  "anonymous_read_denied": true
+}

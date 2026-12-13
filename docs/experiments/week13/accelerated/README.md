@@ -20,10 +20,14 @@ Week 1→2의 완료율은 A 89.5%→100.0%, B 87.5%→95.7%였다. 오류율은
 
 ### Learn 및 잠정 판단
 
-**가상 실험의 판단은 Persevere**다. 전체 B 복사율 80.0%, 완료율 차이 -2.9%p, 오류율 차이 +0.8%p로 사전등록의 세 수치 기준을 통과했다. 롤아웃 판단의 필수 조건인 실제 군별 표본과 14일 관측은 충족되지 않았다. 실제 운영은 별도 Measuring 상태를 유지하며 최종 판정 기록을 변경하지 않았다.
+**가상 실험의 판단은 Persevere**다. 전체 B 복사율 80.0%, 완료율 차이 약 -3.0%p, 오류율 차이 +0.8%p로 사전등록의 세 수치 기준을 통과했다. 롤아웃 판단의 필수 조건인 실제 군별 표본과 14일 관측은 충족되지 않았다. 실제 운영은 별도 Measuring 상태를 유지하며 최종 판정 기록을 변경하지 않았다.
 
 다음 개선은 결과 근처의 복사 위치와 키보드 안내를 비교하고, 첫 입력 오류 수정 및 모바일 중단 후 재시도 흐름을 확인하는 것이다. 기록 활용률 증가는 이전 기록 축적을 계획한 역할의 영향을 포함한다. 10개 역할, 사전 고정 방문, 선택된 코호트, 주관적 평점과 loopback 지연값으로 사람의 효과, 실서비스 응답 시간 또는 통계적 유의성을 판단할 수 없다.
 
 ### Supabase 분리
 
 SQL import는 `lean13_simulation.events` 전용이며 `llm_simulation`만 허용한다. 운영 스키마 `lean13`의 수집·동의·시작 상태 쓰기 경로는 공유하지 않는다. 같은 실행을 다시 import하면 이벤트 ID 충돌 없이 기존 행을 비교해 읽는다. CI의 임시 PostgreSQL에서 중복 실행 및 운영 상태 불변 검사를 수행한다. 운영 화면과 실측 예약 및 표본을 수정하지 않는다. [격리 SQL](../../../../db/week13-simulation.sql)
+
+기존 Supabase 프로젝트에서 저장소 증빙의 가상 이벤트 316건을 import하고 독립 조회로 14일·10개 역할을 확인했다. 운영 테이블 혼입 0건, 기존 시작 시각과 운영 창 일치, 익명 조회 권한 차단을 확인했다. [Supabase 검증 결과](supabase-verification.json)
+
+[PR #34](https://github.com/Kezluno2621/oss-github-flow-practice/pull/34) · [Chromium 및 PostgreSQL CI](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/49070051996) · [CSV·JSON·Markdown·그래프 Artifact](https://github.com/Kezluno2621/oss-github-flow-practice/actions/runs/49070051996/artifacts/16656609809) · [가상 실험 워크플로](https://github.com/Kezluno2621/oss-github-flow-practice/actions/workflows/week13-accelerated.yml)
