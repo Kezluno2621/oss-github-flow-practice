@@ -1,0 +1,72 @@
+name: Week 13 accelerated LLM experiment
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/week13-accelerated.yml'
+      - 'scripts/week13-accelerated*.mjs'
+      - 'db/week13-simulation.sql'
+      - 'docs/experiments/week13/accelerated/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        options: >-
+          --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit
+      - run: npm --prefix frontend run build
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/week13-accelerated.mjs
+      - name: Verify SQL isolation and idempotent import on disposable PostgreSQL
+        env:
+          CONTAINER: ${{ job.services.postgres.id }}
+        shell: bash
+        run: |
+          docker exec "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 -c 'CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role;'
+          docker exec -i "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 < db/week13.sql
+          for attempt in 1 2; do
+            docker exec -i "$CONTAINER" psql -U postgres -v ON_ERROR_STOP=1 < reports/week13-accelerated/supabase-import.sql
+          done | tee reports/week13-accelerated/sql-verification.txt
+      - run: cat reports/week13-accelerated/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: week13-accelerated
+          path: reports/week13-accelerated/
+          if-no-files-found: error
+  issue:
+    needs: simulate
+    if: github.repository == 'Kezluno2621/oss-github-flow-practice' && github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: week13-accelerated
+      - name: Record a simulation-only result on the tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            printf '14-day LLM simulation completed. This comment does not change the live experiment or its Measuring status.\n\n'
+            cat report.md
+            printf '\n[Simulation workflow and evidence](https://github.com/%s/actions/runs/%s)\n' "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+          } > issue.md
+          gh issue comment 26 --repo "$GITHUB_REPOSITORY" --body-file issue.md
